@@ -11,14 +11,37 @@ STOPWORDS = {
     "is", "the", "a", "an", "and", "or", "to",
     "of", "in", "for", "does", "do", "what",
     "which", "how", "can", "with", "by", "on",
-    "are", "does", "zalvantic"
+    "are", "does", "zalvantic",
+    "ki", "konsi", "hain"
 }
 
 
 def tokenize(text):
-    """Convert text into lowercase searchable words."""
+    """Convert text into normalized lowercase searchable words."""
     words = re.findall(r"[a-zA-Z0-9]+", text.lower())
-    return [word for word in words if word not in STOPWORDS]
+
+    normalized_words = []
+
+    for word in words:
+        # Remove stopwords before normalization.
+        if word in STOPWORDS or word == "when":
+            continue
+
+        # Normalize related word forms.
+        if word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word == "developing":
+            word = "development"
+        elif (
+            word.endswith("s")
+            and not word.endswith(("ss", "us", "is"))
+            and len(word) > 3
+        ):
+            word = word[:-1]
+
+        normalized_words.append(word)
+
+    return normalized_words
 
 
 def extract_passages(file_path):
@@ -34,11 +57,13 @@ def extract_passages(file_path):
             body = " ".join(paragraph)
             heading_context = " > ".join(headings)
 
-            passages.append({
-                "source": file_path.name,
-                "heading": heading_context,
-                "text": body
-            })
+            # Skip source metadata; it is not useful search content.
+            if not (headings and headings[-1].strip().lower() == "source"):
+                passages.append({
+                    "source": file_path.name,
+                    "heading": heading_context,
+                    "text": body
+                })
 
             paragraph.clear()
 
