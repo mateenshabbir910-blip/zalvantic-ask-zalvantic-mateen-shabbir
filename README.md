@@ -84,6 +84,42 @@ BM25 achieved the strongest overall results on the current evaluation dataset.
 
 See [docs/benchmark.md](docs/benchmark.md) for the full methodology, language-wise results, findings, and limitations.
 
+## Week 4: Hybrid Retrieval with Reciprocal Rank Fusion
+
+Implemented hybrid retrieval by combining BM25 keyword search and multilingual
+vector search using Reciprocal Rank Fusion (RRF).
+
+### Implementation
+
+- Reciprocal Rank Fusion (RRF).
+- BM25 + E5-small hybrid retrieval.
+- BM25 + Multilingual-MiniLM hybrid retrieval.
+- Candidate retrieval depth: 20.
+- RRF constant (k): 60.
+- Top 5 final results.
+
+### Week 4 Benchmark
+
+Evaluated five retrieval configurations on the same 40-question dataset.
+
+| Configuration | Recall@5 | MRR |
+|---|---:|---:|
+| BM25 | 1.0000 | 1.0000 |
+| E5-small | 0.9500 | 0.9250 |
+| BM25 + E5-small RRF | 1.0000 | 0.9437 |
+| Multilingual-MiniLM | 0.9500 | 0.8583 |
+| BM25 + Multilingual-MiniLM RRF | 0.9750 | 0.9750 |
+
+BM25 was selected as the final retrieval configuration because it achieved
+the highest overall Recall@5 and MRR on the current evaluation dataset.
+
+RRF remains available as an alternative retrieval strategy. A cross-encoder
+reranker was not implemented because the existing BM25 baseline already
+achieved perfect evaluation metrics.
+
+See [docs/benchmark.md](docs/benchmark.md) for the full methodology,
+language-wise results, timing measurements, findings, and limitations.
+
 ## Installation
 
 Create and activate a virtual environment:
@@ -110,10 +146,16 @@ Embedding evaluation:
     python eval/evaluate_embeddings.py
 
 The embedding evaluation downloads the selected models on their first run.
+Hybrid retrieval evaluation:
+
+    PYTHONPATH=src python eval/evaluate_hybrid.py
+
+The evaluation results are saved to `eval/hybrid_results.json`.
+
 
 ## Project Status
 
 - Week 1: Knowledge base and keyword search completed.
 - Week 2: Chunking and BM25 retrieval completed.
 - Week 3: Semantic search, FAISS indexing, and benchmark completed.
-- Week 4: Hybrid retrieval and reranking planned.
+- Week 4: Hybrid retrieval with RRF, evaluation, and benchmark completed; final validation and PR pending.
