@@ -1,0 +1,2049 @@
+{
+  "top_k": 5,
+  "total_questions": 40,
+  "chunking_strategy": "heading",
+  "metrics": {
+    "BM25": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "details": [
+        {
+          "id": 1,
+          "language": "English",
+          "question": "What type of company is Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 2,
+          "language": "English",
+          "question": "What is Zalvantic's tagline?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 3,
+          "language": "English",
+          "question": "What are the main service categories offered by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "design_brand.md",
+            "python_backend.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 4,
+          "language": "English",
+          "question": "Does Zalvantic provide digital and AI-powered services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "strategy_consulting.md",
+            "company_overview.md",
+            "strategy_consulting.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 5,
+          "language": "English",
+          "question": "Where can a potential client start a project with Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 6,
+          "language": "English",
+          "question": "What is AI integration according to Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 7,
+          "language": "English",
+          "question": "Does Zalvantic integrate large language models into products?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 8,
+          "language": "English",
+          "question": "Does Zalvantic offer Retrieval-Augmented Generation systems?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "design_brand.md",
+            "design_brand.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 9,
+          "language": "English",
+          "question": "What computer vision services does Zalvantic list?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "python_backend.md",
+            "design_brand.md",
+            "design_brand.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 10,
+          "language": "English",
+          "question": "Does Zalvantic provide predictive analytics and machine learning solutions?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "strategy_consulting.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 11,
+          "language": "English",
+          "question": "What is the purpose of business automation?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 12,
+          "language": "English",
+          "question": "Can Zalvantic automate data entry and data processing?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 13,
+          "language": "English",
+          "question": "Does Zalvantic offer CRM and ERP integration?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 14,
+          "language": "English",
+          "question": "What workflow automation capabilities are listed by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 15,
+          "language": "English",
+          "question": "Which LLM and chatbot platforms are mentioned by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "custom_software.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 16,
+          "language": "English",
+          "question": "What is custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 17,
+          "language": "English",
+          "question": "Does Zalvantic develop full-stack web applications?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "strategy_consulting.md",
+            "custom_software.md",
+            "company_overview.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 18,
+          "language": "English",
+          "question": "Which API types are mentioned in custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 19,
+          "language": "English",
+          "question": "Does Zalvantic provide iOS and Android application development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 20,
+          "language": "English",
+          "question": "What technologies can be integrated through Zalvantic's CMS development services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "strategy_consulting.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 21,
+          "language": "English",
+          "question": "What is multi-tenant architecture in Zalvantic's SaaS services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 22,
+          "language": "English",
+          "question": "Does Zalvantic provide subscription and billing management development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 23,
+          "language": "English",
+          "question": "Which authentication methods or technologies are mentioned for API development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "strategy_consulting.md",
+            "custom_software.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 24,
+          "language": "English",
+          "question": "Does Zalvantic develop RESTful and GraphQL APIs?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 25,
+          "language": "English",
+          "question": "What does Zalvantic focus on when developing websites?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "company_overview.md",
+            "strategy_consulting.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 26,
+          "language": "English",
+          "question": "Which Python frameworks does Zalvantic use for backend development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 27,
+          "language": "English",
+          "question": "What is FastAPI development used for at Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 28,
+          "language": "English",
+          "question": "Does Zalvantic work with Django REST Framework?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "company_overview.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 29,
+          "language": "English",
+          "question": "When would Flask be suitable according to Zalvantic's service description?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "company_overview.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 30,
+          "language": "English",
+          "question": "What role does Pydantic play in Zalvantic's FastAPI services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 31,
+          "language": "Roman Urdu",
+          "question": "Zalvantic kis tarah ki company hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 32,
+          "language": "Roman Urdu",
+          "question": "Zalvantic ki main services konsi hain?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "design_brand.md",
+            "python_backend.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 33,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic RAG systems develop karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "design_brand.md",
+            "design_brand.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 34,
+          "language": "Roman Urdu",
+          "question": "Zalvantic business automation mein kya services deti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 35,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic computer vision aur image analysis par kaam karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 36,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic SaaS platforms banati hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "strategy_consulting.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 37,
+          "language": "Roman Urdu",
+          "question": "Zalvantic website development mein kin cheezon ka khayal rakhti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "strategy_consulting.md",
+            "company_overview.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 38,
+          "language": "Roman Urdu",
+          "question": "Zalvantic Python backend ke liye kon se frameworks use karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 39,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic UI UX design aur branding services provide karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "design_brand.md"
+          ],
+          "retrieved_sources": [
+            "design_brand.md",
+            "design_brand.md",
+            "design_brand.md",
+            "design_brand.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 40,
+          "language": "Roman Urdu",
+          "question": "Zalvantic technical consulting mein clients ki kis tarah help karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "strategy_consulting.md"
+          ],
+          "retrieved_sources": [
+            "strategy_consulting.md",
+            "strategy_consulting.md",
+            "company_overview.md",
+            "custom_software.md",
+            "strategy_consulting.md"
+          ]
+        }
+      ]
+    },
+    "E5-small": {
+      "recall_at_5": 0.95,
+      "mrr": 0.925,
+      "details": [
+        {
+          "id": 1,
+          "language": "English",
+          "question": "What type of company is Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 2,
+          "language": "English",
+          "question": "What is Zalvantic's tagline?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "design_brand.md",
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 3,
+          "language": "English",
+          "question": "What are the main service categories offered by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "design_brand.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 4,
+          "language": "English",
+          "question": "Does Zalvantic provide digital and AI-powered services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "strategy_consulting.md",
+            "ai_automation.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 5,
+          "language": "English",
+          "question": "Where can a potential client start a project with Zalvantic?",
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "python_backend.md",
+            "custom_software.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 6,
+          "language": "English",
+          "question": "What is AI integration according to Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 7,
+          "language": "English",
+          "question": "Does Zalvantic integrate large language models into products?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 8,
+          "language": "English",
+          "question": "Does Zalvantic offer Retrieval-Augmented Generation systems?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "custom_software.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 9,
+          "language": "English",
+          "question": "What computer vision services does Zalvantic list?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 10,
+          "language": "English",
+          "question": "Does Zalvantic provide predictive analytics and machine learning solutions?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 11,
+          "language": "English",
+          "question": "What is the purpose of business automation?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 12,
+          "language": "English",
+          "question": "Can Zalvantic automate data entry and data processing?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 13,
+          "language": "English",
+          "question": "Does Zalvantic offer CRM and ERP integration?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 14,
+          "language": "English",
+          "question": "What workflow automation capabilities are listed by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 15,
+          "language": "English",
+          "question": "Which LLM and chatbot platforms are mentioned by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "company_overview.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 16,
+          "language": "English",
+          "question": "What is custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 17,
+          "language": "English",
+          "question": "Does Zalvantic develop full-stack web applications?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "python_backend.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 18,
+          "language": "English",
+          "question": "Which API types are mentioned in custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 19,
+          "language": "English",
+          "question": "Does Zalvantic provide iOS and Android application development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 20,
+          "language": "English",
+          "question": "What technologies can be integrated through Zalvantic's CMS development services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "ai_automation.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 21,
+          "language": "English",
+          "question": "What is multi-tenant architecture in Zalvantic's SaaS services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 22,
+          "language": "English",
+          "question": "Does Zalvantic provide subscription and billing management development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 23,
+          "language": "English",
+          "question": "Which authentication methods or technologies are mentioned for API development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 24,
+          "language": "English",
+          "question": "Does Zalvantic develop RESTful and GraphQL APIs?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "custom_software.md",
+            "python_backend.md",
+            "custom_software.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 25,
+          "language": "English",
+          "question": "What does Zalvantic focus on when developing websites?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 26,
+          "language": "English",
+          "question": "Which Python frameworks does Zalvantic use for backend development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 27,
+          "language": "English",
+          "question": "What is FastAPI development used for at Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "custom_software.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 28,
+          "language": "English",
+          "question": "Does Zalvantic work with Django REST Framework?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 29,
+          "language": "English",
+          "question": "When would Flask be suitable according to Zalvantic's service description?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "design_brand.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 30,
+          "language": "English",
+          "question": "What role does Pydantic play in Zalvantic's FastAPI services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 31,
+          "language": "Roman Urdu",
+          "question": "Zalvantic kis tarah ki company hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 32,
+          "language": "Roman Urdu",
+          "question": "Zalvantic ki main services konsi hain?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "custom_software.md",
+            "design_brand.md"
+          ]
+        },
+        {
+          "id": 33,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic RAG systems develop karti hai?",
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 34,
+          "language": "Roman Urdu",
+          "question": "Zalvantic business automation mein kya services deti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 35,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic computer vision aur image analysis par kaam karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "strategy_consulting.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 36,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic SaaS platforms banati hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 37,
+          "language": "Roman Urdu",
+          "question": "Zalvantic website development mein kin cheezon ka khayal rakhti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 38,
+          "language": "Roman Urdu",
+          "question": "Zalvantic Python backend ke liye kon se frameworks use karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "company_overview.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 39,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic UI UX design aur branding services provide karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "design_brand.md"
+          ],
+          "retrieved_sources": [
+            "design_brand.md",
+            "design_brand.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 40,
+          "language": "Roman Urdu",
+          "question": "Zalvantic technical consulting mein clients ki kis tarah help karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "strategy_consulting.md"
+          ],
+          "retrieved_sources": [
+            "strategy_consulting.md",
+            "company_overview.md",
+            "custom_software.md",
+            "strategy_consulting.md",
+            "company_overview.md"
+          ]
+        }
+      ]
+    },
+    "Multilingual-MiniLM": {
+      "recall_at_5": 0.95,
+      "mrr": 0.8583333333333332,
+      "details": [
+        {
+          "id": 1,
+          "language": "English",
+          "question": "What type of company is Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 2,
+          "language": "English",
+          "question": "What is Zalvantic's tagline?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "design_brand.md"
+          ]
+        },
+        {
+          "id": 3,
+          "language": "English",
+          "question": "What are the main service categories offered by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 4,
+          "language": "English",
+          "question": "Does Zalvantic provide digital and AI-powered services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 5,
+          "language": "English",
+          "question": "Where can a potential client start a project with Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 6,
+          "language": "English",
+          "question": "What is AI integration according to Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 7,
+          "language": "English",
+          "question": "Does Zalvantic integrate large language models into products?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 8,
+          "language": "English",
+          "question": "Does Zalvantic offer Retrieval-Augmented Generation systems?",
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 9,
+          "language": "English",
+          "question": "What computer vision services does Zalvantic list?",
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 10,
+          "language": "English",
+          "question": "Does Zalvantic provide predictive analytics and machine learning solutions?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "company_overview.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 11,
+          "language": "English",
+          "question": "What is the purpose of business automation?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 12,
+          "language": "English",
+          "question": "Can Zalvantic automate data entry and data processing?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 13,
+          "language": "English",
+          "question": "Does Zalvantic offer CRM and ERP integration?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 14,
+          "language": "English",
+          "question": "What workflow automation capabilities are listed by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 15,
+          "language": "English",
+          "question": "Which LLM and chatbot platforms are mentioned by Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 16,
+          "language": "English",
+          "question": "What is custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 17,
+          "language": "English",
+          "question": "Does Zalvantic develop full-stack web applications?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 18,
+          "language": "English",
+          "question": "Which API types are mentioned in custom software development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 19,
+          "language": "English",
+          "question": "Does Zalvantic provide iOS and Android application development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 20,
+          "language": "English",
+          "question": "What technologies can be integrated through Zalvantic's CMS development services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 21,
+          "language": "English",
+          "question": "What is multi-tenant architecture in Zalvantic's SaaS services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 22,
+          "language": "English",
+          "question": "Does Zalvantic provide subscription and billing management development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 23,
+          "language": "English",
+          "question": "Which authentication methods or technologies are mentioned for API development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "python_backend.md",
+            "custom_software.md",
+            "python_backend.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 24,
+          "language": "English",
+          "question": "Does Zalvantic develop RESTful and GraphQL APIs?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 25,
+          "language": "English",
+          "question": "What does Zalvantic focus on when developing websites?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 26,
+          "language": "English",
+          "question": "Which Python frameworks does Zalvantic use for backend development?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 27,
+          "language": "English",
+          "question": "What is FastAPI development used for at Zalvantic?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 28,
+          "language": "English",
+          "question": "Does Zalvantic work with Django REST Framework?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 29,
+          "language": "English",
+          "question": "When would Flask be suitable according to Zalvantic's service description?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "company_overview.md",
+            "company_overview.md",
+            "python_backend.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 30,
+          "language": "English",
+          "question": "What role does Pydantic play in Zalvantic's FastAPI services?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 31,
+          "language": "Roman Urdu",
+          "question": "Zalvantic kis tarah ki company hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 32,
+          "language": "Roman Urdu",
+          "question": "Zalvantic ki main services konsi hain?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "company_overview.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "company_overview.md",
+            "company_overview.md",
+            "strategy_consulting.md",
+            "company_overview.md"
+          ]
+        },
+        {
+          "id": 33,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic RAG systems develop karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.25,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "company_overview.md",
+            "custom_software.md",
+            "ai_automation.md",
+            "custom_software.md"
+          ]
+        },
+        {
+          "id": 34,
+          "language": "Roman Urdu",
+          "question": "Zalvantic business automation mein kya services deti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 35,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic computer vision aur image analysis par kaam karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "ai_automation.md"
+          ],
+          "retrieved_sources": [
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md",
+            "company_overview.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 36,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic SaaS platforms banati hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "custom_software.md",
+            "strategy_consulting.md",
+            "custom_software.md",
+            "custom_software.md",
+            "ai_automation.md"
+          ]
+        },
+        {
+          "id": 37,
+          "language": "Roman Urdu",
+          "question": "Zalvantic website development mein kin cheezon ka khayal rakhti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 0.5,
+          "expected_sources": [
+            "custom_software.md"
+          ],
+          "retrieved_sources": [
+            "company_overview.md",
+            "custom_software.md",
+            "custom_software.md",
+            "custom_software.md",
+            "strategy_consulting.md"
+          ]
+        },
+        {
+          "id": 38,
+          "language": "Roman Urdu",
+          "question": "Zalvantic Python backend ke liye kon se frameworks use karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "python_backend.md"
+          ],
+          "retrieved_sources": [
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md",
+            "python_backend.md"
+          ]
+        },
+        {
+          "id": 39,
+          "language": "Roman Urdu",
+          "question": "Kya Zalvantic UI UX design aur branding services provide karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "design_brand.md"
+          ],
+          "retrieved_sources": [
+            "design_brand.md",
+            "design_brand.md",
+            "custom_software.md",
+            "design_brand.md",
+            "design_brand.md"
+          ]
+        },
+        {
+          "id": 40,
+          "language": "Roman Urdu",
+          "question": "Zalvantic technical consulting mein clients ki kis tarah help karti hai?",
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "expected_sources": [
+            "strategy_consulting.md"
+          ],
+          "retrieved_sources": [
+            "strategy_consulting.md",
+            "strategy_consulting.md",
+            "company_overview.md",
+            "company_overview.md",
+            "strategy_consulting.md"
+          ]
+        }
+      ]
+    }
+  }
+}
