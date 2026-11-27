@@ -55,7 +55,211 @@
     return svg;
   }
 
+  var appShell = document.getElementById("app-shell");
+  var sidebar = document.getElementById("sidebar");
+  var drawerScrim = document.getElementById("drawer-scrim");
+  var openSidebarButton = document.getElementById("open-sidebar");
+  var newConversationButton = document.getElementById("new-conversation");
+  var mobileNewButton = document.getElementById("mobile-new-conversation");
+  var welcome = document.getElementById("welcome");
+  var conversation = document.getElementById("conversation");
+  var messages = document.getElementById("messages");
+  var chatScroll = document.getElementById("chat-scroll");
+  var composerInput = document.getElementById("composer-input");
+  var sendButton = document.getElementById("send-button");
+  var liveRegion = document.getElementById("live-region");
+  var desktopQuery = window.matchMedia("(min-width: 1024px)");
+
+  var drawerOpen = false;
+  var drawerTrigger = null;
+
+  function announce(message) {
+    if (!liveRegion) {
+      return;
+    }
+
+    liveRegion.textContent = "";
+    window.setTimeout(function () {
+      liveRegion.textContent = message;
+    }, 30);
+  }
+
+  function focusableElements(container) {
+    if (!container) {
+      return [];
+    }
+
+    return Array.prototype.slice.call(
+      container.querySelectorAll(
+        "a[href], button:not([disabled]), textarea:not([disabled]), " +
+        "input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])"
+      )
+    ).filter(function (element) {
+      return element.offsetParent !== null;
+    });
+  }
+
+  function handleDrawerKeydown(event) {
+    if (!drawerOpen) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDrawer(true);
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    var focusable = focusableElements(sidebar);
+
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
+    }
+
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    var active = document.activeElement;
+
+    if (event.shiftKey && (active === first || !sidebar.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !sidebar.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openDrawer(trigger) {
+    if (!sidebar || !appShell || desktopQuery.matches) {
+      return;
+    }
+
+    drawerTrigger = trigger || document.activeElement;
+    drawerOpen = true;
+    appShell.classList.add("drawer-open");
+
+    if (drawerScrim) {
+      drawerScrim.hidden = false;
+    }
+
+    if (openSidebarButton) {
+      openSidebarButton.setAttribute("aria-expanded", "true");
+    }
+
+    document.addEventListener("keydown", handleDrawerKeydown, true);
+
+    window.setTimeout(function () {
+      var focusable = focusableElements(sidebar);
+
+      if (focusable.length) {
+        focusable[0].focus();
+      }
+    }, 0);
+  }
+
+  function closeDrawer(restoreFocus) {
+    if (!drawerOpen) {
+      return;
+    }
+
+    drawerOpen = false;
+
+    if (appShell) {
+      appShell.classList.remove("drawer-open");
+    }
+
+    if (drawerScrim) {
+      drawerScrim.hidden = true;
+    }
+
+    if (openSidebarButton) {
+      openSidebarButton.setAttribute("aria-expanded", "false");
+    }
+
+    document.removeEventListener("keydown", handleDrawerKeydown, true);
+
+    if (restoreFocus && drawerTrigger && document.contains(drawerTrigger)) {
+      drawerTrigger.focus();
+    }
+  }
+
+  function updateComposerState() {
+    if (!composerInput || !sendButton) {
+      return;
+    }
+
+    sendButton.disabled = !composerInput.value.trim();
+  }
+
+  function resetConversation() {
+    if (messages) {
+      messages.replaceChildren();
+    }
+
+    if (welcome) {
+      welcome.hidden = false;
+    }
+
+    if (conversation) {
+      conversation.hidden = true;
+    }
+
+    if (composerInput) {
+      composerInput.value = "";
+      composerInput.style.height = "";
+      updateComposerState();
+    }
+
+    closeDrawer(false);
+    announce("New conversation started.");
+
+    if (composerInput) {
+      composerInput.focus();
+    }
+  }
+
+  if (openSidebarButton) {
+    openSidebarButton.addEventListener("click", function () {
+      openDrawer(openSidebarButton);
+    });
+  }
+
+  if (drawerScrim) {
+    drawerScrim.addEventListener("click", function () {
+      closeDrawer(true);
+    });
+  }
+
+  if (newConversationButton) {
+    newConversationButton.addEventListener("click", resetConversation);
+  }
+
+  if (mobileNewButton) {
+    mobileNewButton.addEventListener("click", resetConversation);
+  }
+
+  if (composerInput) {
+    composerInput.addEventListener("input", updateComposerState);
+  }
+
+  if (typeof desktopQuery.addEventListener === "function") {
+    desktopQuery.addEventListener("change", function (event) {
+      if (event.matches) {
+        closeDrawer(false);
+      }
+    });
+  }
+
+  updateComposerState();
+
   window.AskZalvanticApp = {
-    createIcon: createIcon
+    createIcon: createIcon,
+    resetConversation: resetConversation,
+    announce: announce
   };
 })();
