@@ -37,6 +37,16 @@
     ]
   };
 
+  var SUGGESTIONS = [
+    "What services does Zalvantic offer?",
+    "What is included under Build & Engineering?",
+    "How does Zalvantic use AI and automation?",
+    "What industries or use cases does Zalvantic support?"
+  ];
+
+  var MAX_QUESTION_CHARS = 2000;
+  var MAX_TEXTAREA_HEIGHT = 200;
+
   function createIcon(name, className) {
     var svg = document.createElementNS(SVG_NS, "svg");
     var paths = ICON_PATHS[name] || [];
@@ -64,14 +74,24 @@
   var welcome = document.getElementById("welcome");
   var conversation = document.getElementById("conversation");
   var messages = document.getElementById("messages");
+  var suggestionGrid = document.getElementById("suggestion-grid");
   var chatScroll = document.getElementById("chat-scroll");
+  var composerForm = document.getElementById("composer-form");
   var composerInput = document.getElementById("composer-input");
   var sendButton = document.getElementById("send-button");
   var liveRegion = document.getElementById("live-region");
   var desktopQuery = window.matchMedia("(min-width: 1024px)");
 
+  var script = document.currentScript;
+  var scriptData = script ? script.dataset : {};
+  var transport = window.AskZalvanticTransport.create(
+    scriptData.apiUrl || window.location.origin
+  );
+
   var drawerOpen = false;
   var drawerTrigger = null;
+  var isStreaming = false;
+  var lastQuestion = "";
 
   function announce(message) {
     if (!liveRegion) {
@@ -193,7 +213,19 @@
       return;
     }
 
-    sendButton.disabled = !composerInput.value.trim();
+    sendButton.disabled = isStreaming || !composerInput.value.trim();
+  }
+
+  function resizeComposer() {
+    if (!composerInput) {
+      return;
+    }
+
+    composerInput.style.height = "auto";
+    composerInput.style.height =
+      Math.min(composerInput.scrollHeight, MAX_TEXTAREA_HEIGHT) + "px";
+    composerInput.style.overflowY =
+      composerInput.scrollHeight > MAX_TEXTAREA_HEIGHT ? "auto" : "hidden";
   }
 
   function resetConversation() {
@@ -215,11 +247,166 @@
       updateComposerState();
     }
 
+    lastQuestion = "";
     closeDrawer(false);
     announce("New conversation started.");
 
     if (composerInput) {
       composerInput.focus();
+    }
+  }
+
+  function showConversation() {
+    if (welcome) {
+      welcome.hidden = true;
+    }
+
+    if (conversation) {
+      conversation.hidden = false;
+    }
+  }
+
+  function scrollToLatest() {
+    if (chatScroll) {
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+  }
+
+  function appendUserMessage(text) {
+    var row = document.createElement("div");
+    row.className = "message message-user";
+    var bubble = document.createElement("div");
+    bubble.className = "user-bubble";
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    messages.appendChild(row);
+    scrollToLatest();
+  }
+
+  function createAssistantMessage() {
+    var row = document.createElement("div");
+    row.className = "message message-assistant";
+
+    var mark = document.createElement("span");
+    mark.className = "assistant-mark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "AZ";
+
+    var body = document.createElement("div");
+    body.className = "assistant-body";
+
+    var status = document.createElement("p");
+    status.className = "assistant-status";
+    status.textContent = "Searching knowledge base…";
+
+    var content = document.createElement("div");
+    content.className = "assistant-content";
+    content.hidden = true;
+
+    body.appendChild(status);
+    body.appendChild(content);
+    row.appendChild(mark);
+    row.appendChild(body);
+    messages.appendChild(row);
+    scrollToLatest();
+
+    return {
+      row: row,
+      body: body,
+      status: status,
+      content: content
+    };
+  }
+
+  function renderSuggestions() {
+    if (!suggestionGrid) {
+      return;
+    }
+
+    suggestionGrid.replaceChildren();
+
+    SUGGESTIONS.forEach(function (question) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "suggestion-card";
+      card.textContent = question;
+      card.addEventListener("click", function () {
+        sendQuestion(question);
+      });
+      suggestionGrid.appendChild(card);
+    });
+  }
+
+  async function sendQuestion(rawQuestion) {
+    var question = String(rawQuestion || "").trim();
+
+    if (!question || isStreaming) {
+      return;
+    }
+
+    if (question.length > MAX_QUESTION_CHARS) {
+      announce("That question is too long.");
+      return;
+    }
+
+    lastQuestion = question;
+    showConversation();
+    appendUserMessage(question);
+
+    if (composerInput) {
+      composerInput.value = "";
+      resizeComposer();
+    }
+
+    isStreaming = true;
+    updateComposerState();
+
+    var assistant = createAssistantMessage();
+    var answerText = "";
+    var gotToken = false;
+
+    try {
+      await transport.ask(
+        question,
+        {
+          onStatus: function (data) {
+            if (data && data.stage === "streaming") {
+              assistant.status.textContent = "Writing answer…";
+            }
+          },
+          onToken: function (text) {
+            if (!gotToken) {
+              gotToken = true;
+              assistant.status.hidden = true;
+              assistant.content.hidden = false;
+            }
+
+            answerText += text;
+            assistant.content.textContent = answerText;
+            scrollToLatest();
+          },
+          onDone: function () {
+            announce("Answer complete.");
+          }
+        },
+        null
+      );
+    } catch (error) {
+      assistant.status.hidden = true;
+      assistant.content.hidden = false;
+      assistant.content.textContent =
+        error && error.message
+          ? error.message
+          : "The assistant is unavailable right now.";
+      assistant.content.classList.add("assistant-error");
+    } finally {
+      isStreaming = false;
+      updateComposerState();
+      scrollToLatest();
+
+      if (composerInput) {
+        composerInput.focus();
+      }
     }
   }
 
@@ -244,7 +431,38 @@
   }
 
   if (composerInput) {
-    composerInput.addEventListener("input", updateComposerState);
+    composerInput.addEventListener("input", function () {
+      resizeComposer();
+      updateComposerState();
+    });
+
+    composerInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+
+        if (!isStreaming) {
+          sendQuestion(composerInput.value);
+        }
+      }
+    });
+  }
+
+  if (composerForm) {
+    composerForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!isStreaming) {
+        sendQuestion(composerInput.value);
+      }
+    });
+  }
+
+  if (sendButton) {
+    sendButton.addEventListener("click", function () {
+      if (!isStreaming) {
+        sendQuestion(composerInput.value);
+      }
+    });
   }
 
   if (typeof desktopQuery.addEventListener === "function") {
@@ -255,6 +473,8 @@
     });
   }
 
+  renderSuggestions();
+  resizeComposer();
   updateComposerState();
 
   window.AskZalvanticApp = {

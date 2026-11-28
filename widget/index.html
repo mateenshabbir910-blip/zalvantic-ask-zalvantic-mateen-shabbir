@@ -6,7 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>Ask Zalvantic</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23eff4ff'/%3E%3Ctext x='16' y='21' font-family='Inter,system-ui,sans-serif' font-size='12' font-weight='600' fill='%231d4ed8' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="app/app.css">
+  <script src="app/transport.js" defer></script>
   <script src="app/app.js" data-api-url="" defer></script>
 </head>
 <body>
@@ -67,6 +69,7 @@
               <span class="welcome-mark" aria-hidden="true">AZ</span>
               <h1 id="welcome-heading">What would you like to know about Zalvantic?</h1>
               <p class="welcome-subtext">Answers are grounded in Zalvantic's documents and cite their sources.</p>
+              <div class="suggestion-grid" id="suggestion-grid" aria-label="Suggested questions"></div>
             </div>
           </section>
 

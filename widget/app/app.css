@@ -400,7 +400,268 @@ ol {
   }
 }
 
-/* 5. Motion preferences */
+/* 5. Welcome, suggestions, messages, composer */
+.welcome {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) 0;
+}
+
+.welcome-inner {
+  width: 100%;
+  max-width: var(--chat-width);
+  margin: 0 auto;
+}
+
+.welcome-mark {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-14);
+}
+
+#welcome-heading {
+  font-size: var(--text-28);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.welcome-subtext {
+  max-width: 56ch;
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-16);
+  line-height: 1.6;
+}
+
+.suggestion-grid {
+  display: grid;
+  margin-top: var(--space-8);
+  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+}
+
+.suggestion-card {
+  min-height: 72px;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-14);
+  line-height: 1.5;
+  text-align: left;
+  transition: background-color var(--motion), border-color var(--motion);
+}
+
+.suggestion-card:hover {
+  border-color: var(--accent-tint-border);
+  background: var(--bg-subtle);
+}
+
+.conversation {
+  width: 100%;
+  max-width: var(--chat-width);
+  margin: 0 auto;
+  padding: var(--space-8) 0 var(--space-6);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.message {
+  display: flex;
+}
+
+.message-user {
+  justify-content: flex-end;
+}
+
+.user-bubble {
+  max-width: 85%;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--accent-tint-border);
+  border-radius: var(--radius-lg);
+  background: var(--accent-tint);
+  font-size: var(--text-14);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-assistant {
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.assistant-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: 2px;
+  border: 1px solid var(--accent-tint-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.assistant-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.assistant-status {
+  color: var(--text-faint);
+  font-size: var(--text-14);
+  line-height: 1.6;
+}
+
+.assistant-content {
+  color: var(--text);
+  font-size: var(--text-16);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.assistant-error {
+  color: var(--danger);
+}
+
+.composer-dock {
+  padding: 0 var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.composer-inner {
+  max-width: var(--chat-width);
+  margin: 0 auto;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  transition: border-color var(--motion), box-shadow var(--motion);
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.composer-input {
+  min-height: 52px;
+  max-height: 200px;
+  flex: 1;
+  padding: 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--text-16);
+  line-height: 1.5;
+  resize: none;
+}
+
+.composer-input::placeholder {
+  color: var(--text-faint);
+}
+
+.send-button {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #ffffff;
+  transition: background-color var(--motion);
+}
+
+.send-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.send-button:disabled {
+  background: var(--bg-hover);
+  color: var(--text-faint);
+}
+
+.composer-hint {
+  margin-top: var(--space-2);
+  color: var(--text-faint);
+  font-size: var(--text-12);
+  text-align: center;
+}
+
+.jump-latest {
+  position: absolute;
+  left: 50%;
+  bottom: 132px;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-13);
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+  transform: translateX(-50%);
+}
+
+.jump-latest[hidden] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .welcome {
+    padding: var(--space-8) 0;
+  }
+
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #welcome-heading {
+    font-size: 24px;
+  }
+
+  .composer-dock {
+    padding: 0 var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  }
+
+  .send-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .jump-latest {
+    bottom: 124px;
+  }
+}
+
+/* 6. Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
