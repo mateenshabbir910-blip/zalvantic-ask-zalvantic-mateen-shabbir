@@ -661,7 +661,206 @@ ol {
   }
 }
 
-/* 6. Motion preferences */
+/* 6. Markdown answer content */
+.assistant-content .md-paragraph {
+  margin: 0;
+}
+
+.assistant-content .md-paragraph + .md-paragraph {
+  margin-top: var(--space-3);
+}
+
+.assistant-content .md-heading {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-18);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.assistant-content .md-heading:first-child {
+  margin-top: 0;
+}
+
+.assistant-content .md-list {
+  margin: 10px 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.assistant-content ol.md-list {
+  list-style: decimal;
+}
+
+.assistant-content .md-list li + li {
+  margin-top: var(--space-1);
+}
+
+.assistant-content .md-list li::marker {
+  color: var(--text-faint);
+}
+
+.assistant-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.assistant-content .md-code-inline {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.assistant-content .md-quote {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.assistant-content hr {
+  margin: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.code-block {
+  margin: var(--space-3) 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px var(--space-2) 2px var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.code-lang {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+}
+
+.code-copy {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.code-copy:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.code-copy.is-copied {
+  color: var(--success);
+}
+
+.code-pre {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+.code-pre code {
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.table-scroll {
+  margin: var(--space-3) 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-14);
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-scroll th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.table-scroll tr:last-child td {
+  border-bottom: 0;
+}
+
+.citation-chip {
+  display: inline-flex;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 1px solid var(--accent-tint-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: baseline;
+  transition: background-color var(--motion), border-color var(--motion);
+}
+
+.citation-chip:hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  background: var(--text);
+  vertical-align: text-bottom;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 7. Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -670,5 +869,10 @@ ol {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .stream-caret {
+    animation: none !important;
+    opacity: 1;
   }
 }

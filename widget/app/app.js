@@ -46,6 +46,7 @@
 
   var MAX_QUESTION_CHARS = 2000;
   var MAX_TEXTAREA_HEIGHT = 200;
+  var FOLLOW_THRESHOLD = 80;
 
   function createIcon(name, className) {
     var svg = document.createElementNS(SVG_NS, "svg");
@@ -79,6 +80,7 @@
   var composerForm = document.getElementById("composer-form");
   var composerInput = document.getElementById("composer-input");
   var sendButton = document.getElementById("send-button");
+  var jumpLatest = document.getElementById("jump-latest");
   var liveRegion = document.getElementById("live-region");
   var desktopQuery = window.matchMedia("(min-width: 1024px)");
 
@@ -87,11 +89,15 @@
   var transport = window.AskZalvanticTransport.create(
     scriptData.apiUrl || window.location.origin
   );
+  var markdown = window.AskZalvanticMarkdown;
 
   var drawerOpen = false;
   var drawerTrigger = null;
   var isStreaming = false;
   var lastQuestion = "";
+  var shouldFollow = true;
+  var activeAssistant = null;
+  var paintScheduled = false;
 
   function announce(message) {
     if (!liveRegion) {
@@ -228,6 +234,49 @@
       composerInput.scrollHeight > MAX_TEXTAREA_HEIGHT ? "auto" : "hidden";
   }
 
+  function distanceFromBottom() {
+    if (!chatScroll) {
+      return 0;
+    }
+
+    return (
+      chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight
+    );
+  }
+
+  function showJump() {
+    if (jumpLatest) {
+      jumpLatest.hidden = false;
+    }
+  }
+
+  function hideJump() {
+    if (jumpLatest) {
+      jumpLatest.hidden = true;
+    }
+  }
+
+  function scrollToLatest() {
+    if (chatScroll) {
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+    hideJump();
+  }
+
+  function handleScroll() {
+    if (!chatScroll) {
+      return;
+    }
+
+    if (distanceFromBottom() <= FOLLOW_THRESHOLD) {
+      shouldFollow = true;
+      hideJump();
+    } else {
+      shouldFollow = false;
+      showJump();
+    }
+  }
+
   function resetConversation() {
     if (messages) {
       messages.replaceChildren();
@@ -248,6 +297,9 @@
     }
 
     lastQuestion = "";
+    activeAssistant = null;
+    shouldFollow = true;
+    hideJump();
     closeDrawer(false);
     announce("New conversation started.");
 
@@ -263,12 +315,6 @@
 
     if (conversation) {
       conversation.hidden = false;
-    }
-  }
-
-  function scrollToLatest() {
-    if (chatScroll) {
-      chatScroll.scrollTop = chatScroll.scrollHeight;
     }
   }
 
@@ -314,8 +360,73 @@
       row: row,
       body: body,
       status: status,
-      content: content
+      content: content,
+      text: "",
+      sources: [],
+      streaming: true
     };
+  }
+
+  function applySourceMeta(container, sources) {
+    if (!container || !Array.isArray(sources) || !sources.length) {
+      return;
+    }
+
+    var byRef = {};
+
+    sources.forEach(function (source) {
+      if (source && source.ref != null) {
+        byRef[String(source.ref)] = source;
+      }
+    });
+
+    Array.prototype.forEach.call(
+      container.querySelectorAll(".citation-chip[data-ref]"),
+      function (chip) {
+        var source = byRef[chip.getAttribute("data-ref")];
+
+        if (source && source.heading) {
+          chip.title = source.heading;
+          chip.setAttribute("aria-label", "Source " + chip.getAttribute("data-ref") + ": " + source.heading);
+        }
+      }
+    );
+  }
+
+  function paint(assistant) {
+    if (!assistant) {
+      return;
+    }
+
+    var fragment = markdown.render(assistant.text, { onAnnounce: announce });
+    assistant.content.replaceChildren(fragment);
+
+    if (assistant.streaming) {
+      var caret = document.createElement("span");
+      caret.className = "stream-caret";
+      caret.setAttribute("aria-hidden", "true");
+      assistant.content.appendChild(caret);
+    }
+
+    applySourceMeta(assistant.content, assistant.sources);
+
+    if (shouldFollow) {
+      scrollToLatest();
+    }
+  }
+
+  function schedulePaint(assistant) {
+    activeAssistant = assistant;
+
+    if (paintScheduled) {
+      return;
+    }
+
+    paintScheduled = true;
+    window.requestAnimationFrame(function () {
+      paintScheduled = false;
+      paint(activeAssistant);
+    });
   }
 
   function renderSuggestions() {
@@ -350,6 +461,7 @@
     }
 
     lastQuestion = question;
+    shouldFollow = true;
     showConversation();
     appendUserMessage(question);
 
@@ -362,7 +474,6 @@
     updateComposerState();
 
     var assistant = createAssistantMessage();
-    var answerText = "";
     var gotToken = false;
 
     try {
@@ -370,7 +481,7 @@
         question,
         {
           onStatus: function (data) {
-            if (data && data.stage === "streaming") {
+            if (data && data.stage === "streaming" && !gotToken) {
               assistant.status.textContent = "Writing answer…";
             }
           },
@@ -381,28 +492,38 @@
               assistant.content.hidden = false;
             }
 
-            answerText += text;
-            assistant.content.textContent = answerText;
-            scrollToLatest();
+            assistant.text += text;
+            schedulePaint(assistant);
+          },
+          onSources: function (sources) {
+            assistant.sources = sources;
+            applySourceMeta(assistant.content, assistant.sources);
           },
           onDone: function () {
+            assistant.streaming = false;
+            paint(assistant);
             announce("Answer complete.");
           }
         },
         null
       );
     } catch (error) {
+      assistant.streaming = false;
       assistant.status.hidden = true;
       assistant.content.hidden = false;
-      assistant.content.textContent =
+      assistant.text =
         error && error.message
           ? error.message
           : "The assistant is unavailable right now.";
+      paint(assistant);
       assistant.content.classList.add("assistant-error");
     } finally {
       isStreaming = false;
       updateComposerState();
-      scrollToLatest();
+
+      if (shouldFollow) {
+        scrollToLatest();
+      }
 
       if (composerInput) {
         composerInput.focus();
@@ -428,6 +549,17 @@
 
   if (mobileNewButton) {
     mobileNewButton.addEventListener("click", resetConversation);
+  }
+
+  if (jumpLatest) {
+    jumpLatest.addEventListener("click", function () {
+      shouldFollow = true;
+      scrollToLatest();
+    });
+  }
+
+  if (chatScroll) {
+    chatScroll.addEventListener("scroll", handleScroll, { passive: true });
   }
 
   if (composerInput) {
