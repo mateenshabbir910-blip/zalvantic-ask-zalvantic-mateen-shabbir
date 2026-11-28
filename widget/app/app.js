@@ -98,6 +98,7 @@
   var shouldFollow = true;
   var activeAssistant = null;
   var paintScheduled = false;
+  var messageSeq = 0;
 
   function announce(message) {
     if (!liveRegion) {
@@ -332,6 +333,7 @@
   function createAssistantMessage() {
     var row = document.createElement("div");
     row.className = "message message-assistant";
+    row.dataset.messageId = String(++messageSeq);
 
     var mark = document.createElement("span");
     mark.className = "assistant-mark";
@@ -361,6 +363,7 @@
       body: body,
       status: status,
       content: content,
+      id: row.dataset.messageId,
       text: "",
       sources: [],
       streaming: true
@@ -383,14 +386,194 @@
     Array.prototype.forEach.call(
       container.querySelectorAll(".citation-chip[data-ref]"),
       function (chip) {
-        var source = byRef[chip.getAttribute("data-ref")];
+        var ref = chip.getAttribute("data-ref");
+        var source = byRef[ref];
 
         if (source && source.heading) {
           chip.title = source.heading;
-          chip.setAttribute("aria-label", "Source " + chip.getAttribute("data-ref") + ": " + source.heading);
+          chip.setAttribute("data-title", source.heading);
+          chip.setAttribute("aria-label", "Source " + ref + ": " + source.heading);
         }
       }
     );
+  }
+
+  function setCardExpanded(card, expanded) {
+    if (!card) {
+      return;
+    }
+
+    var header = card.querySelector(".source-card-header");
+    var panel = card.querySelector(".source-panel");
+
+    if (header) {
+      header.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+
+    if (panel) {
+      panel.hidden = !expanded;
+    }
+
+    card.classList.toggle("is-expanded", expanded);
+  }
+
+  function addMetaRow(list, label, value) {
+    if (value == null || value === "") {
+      return;
+    }
+
+    var row = document.createElement("div");
+    row.className = "source-meta-row";
+
+    var dt = document.createElement("dt");
+    dt.textContent = label;
+
+    var dd = document.createElement("dd");
+    dd.textContent = String(value);
+
+    row.appendChild(dt);
+    row.appendChild(dd);
+    list.appendChild(row);
+  }
+
+  function buildSourceCard(assistant, source) {
+    var ref = source && source.ref != null ? String(source.ref) : "";
+    var heading = source && source.heading ? String(source.heading) : "";
+    var documentName = source && source.source ? String(source.source) : "";
+    var title = heading || documentName || "Source";
+
+    var item = document.createElement("li");
+    item.className = "source-card";
+    item.setAttribute("data-ref", ref);
+
+    var header = document.createElement("button");
+    header.type = "button";
+    header.className = "source-card-header";
+    header.setAttribute("aria-expanded", "false");
+    header.id = "source-header-" + assistant.id + "-" + ref;
+
+    var number = document.createElement("span");
+    number.className = "source-number";
+    number.textContent = ref;
+
+    var titleEl = document.createElement("span");
+    titleEl.className = "source-card-title";
+    titleEl.textContent = title;
+
+    var chevron = createIcon("chevron", "icon-sm source-chevron");
+
+    header.appendChild(number);
+    header.appendChild(titleEl);
+    header.appendChild(chevron);
+
+    var panel = document.createElement("div");
+    panel.className = "source-panel";
+    panel.id = "source-panel-" + assistant.id + "-" + ref;
+    panel.hidden = true;
+    header.setAttribute("aria-controls", panel.id);
+
+    var meta = document.createElement("dl");
+    meta.className = "source-meta";
+
+    if (heading) {
+      addMetaRow(meta, "Section", heading);
+    }
+
+    if (documentName) {
+      addMetaRow(meta, "Document", documentName);
+    }
+
+    panel.appendChild(meta);
+
+    header.addEventListener("click", function () {
+      setCardExpanded(item, header.getAttribute("aria-expanded") !== "true");
+    });
+
+    item.appendChild(header);
+    item.appendChild(panel);
+    return item;
+  }
+
+  function renderSources(assistant) {
+    if (!assistant || !Array.isArray(assistant.sources) || !assistant.sources.length) {
+      return;
+    }
+
+    var block = assistant.body.querySelector(".sources-block");
+
+    if (!block) {
+      block = document.createElement("div");
+      block.className = "sources-block";
+
+      var title = document.createElement("p");
+      title.className = "sources-title";
+      title.textContent = "Sources";
+
+      var list = document.createElement("ul");
+      list.className = "source-list";
+
+      block.appendChild(title);
+      block.appendChild(list);
+      assistant.body.appendChild(block);
+    }
+
+    var listEl = block.querySelector(".source-list");
+    listEl.replaceChildren();
+
+    assistant.sources.forEach(function (source) {
+      if (!source || source.ref == null) {
+        return;
+      }
+
+      listEl.appendChild(buildSourceCard(assistant, source));
+    });
+  }
+
+  function findSourceCard(chip) {
+    var row = chip.closest(".message-assistant");
+
+    if (!row) {
+      return null;
+    }
+
+    var ref = chip.getAttribute("data-ref");
+    var cards = row.querySelectorAll(".source-card");
+
+    for (var i = 0; i < cards.length; i += 1) {
+      if (cards[i].getAttribute("data-ref") === ref) {
+        return cards[i];
+      }
+    }
+
+    return null;
+  }
+
+  function handleMessagesClick(event) {
+    var chip = event.target.closest ? event.target.closest(".citation-chip") : null;
+
+    if (!chip) {
+      return;
+    }
+
+    var card = findSourceCard(chip);
+
+    if (!card) {
+      return;
+    }
+
+    setCardExpanded(card, true);
+    card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    card.classList.add("is-highlighted");
+
+    var header = card.querySelector(".source-card-header");
+
+    if (header) {
+      header.focus({ preventScroll: true });
+    }
+
+    window.setTimeout(function () {
+      card.classList.remove("is-highlighted");
+    }, 1600);
   }
 
   function paint(assistant) {
@@ -497,11 +680,13 @@
           },
           onSources: function (sources) {
             assistant.sources = sources;
+            renderSources(assistant);
             applySourceMeta(assistant.content, assistant.sources);
           },
           onDone: function () {
             assistant.streaming = false;
             paint(assistant);
+            renderSources(assistant);
             announce("Answer complete.");
           }
         },
@@ -560,6 +745,10 @@
 
   if (chatScroll) {
     chatScroll.addEventListener("scroll", handleScroll, { passive: true });
+  }
+
+  if (messages) {
+    messages.addEventListener("click", handleMessagesClick);
   }
 
   if (composerInput) {

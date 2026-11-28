@@ -860,7 +860,161 @@ ol {
   }
 }
 
-/* 7. Motion preferences */
+/* 7. Sources */
+.sources-block {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.sources-title {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-12);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.source-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  transition: background-color var(--motion), border-color var(--motion);
+}
+
+.source-card.is-highlighted {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.source-card-header {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.source-card-header:hover {
+  background: var(--bg-hover);
+}
+
+.source-number {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-tint-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.source-card-title {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--text-13);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.source-chevron {
+  color: var(--text-faint);
+  transition: transform var(--motion);
+}
+
+.source-card.is-expanded .source-chevron {
+  transform: rotate(180deg);
+}
+
+.source-panel {
+  padding: 0 var(--space-3) var(--space-3) 42px;
+}
+
+.source-panel[hidden] {
+  display: none;
+}
+
+.source-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-meta-row {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+.source-meta-row dt {
+  flex: 0 0 64px;
+  color: var(--text-faint);
+}
+
+.source-meta-row dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.citation-chip {
+  position: relative;
+}
+
+.citation-chip[data-title]::after {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.12);
+  color: var(--text);
+  content: attr(data-title);
+  font-size: var(--text-12);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--motion), transform var(--motion);
+}
+
+.citation-chip[data-title]:hover::after,
+.citation-chip[data-title]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 8. Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
