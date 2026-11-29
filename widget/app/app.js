@@ -48,6 +48,13 @@
   var MAX_TEXTAREA_HEIGHT = 200;
   var FOLLOW_THRESHOLD = 80;
 
+  var STATUS_LABELS = {
+    policy_refusal: "Policy refusal",
+    prompt_injection_refusal: "Request blocked",
+    insufficient_evidence: "No matching information",
+    generation_error: "Generation error"
+  };
+
   function createIcon(name, className) {
     var svg = document.createElementNS(SVG_NS, "svg");
     var paths = ICON_PATHS[name] || [];
@@ -99,6 +106,7 @@
   var activeAssistant = null;
   var paintScheduled = false;
   var messageSeq = 0;
+  var activeController = null;
 
   function announce(message) {
     if (!liveRegion) {
@@ -220,7 +228,25 @@
       return;
     }
 
-    sendButton.disabled = isStreaming || !composerInput.value.trim();
+    if (isStreaming) {
+      sendButton.disabled = false;
+      sendButton.setAttribute("aria-label", "Stop generating");
+      return;
+    }
+
+    sendButton.disabled = !composerInput.value.trim();
+    sendButton.setAttribute("aria-label", "Send question");
+  }
+
+  function setStreaming(value) {
+    isStreaming = value;
+
+    if (sendButton) {
+      sendButton.replaceChildren(createIcon(value ? "stop" : "send"));
+      sendButton.classList.toggle("is-stop", value);
+    }
+
+    updateComposerState();
   }
 
   function resizeComposer() {
@@ -279,6 +305,13 @@
   }
 
   function resetConversation() {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+
+    setStreaming(false);
+
     if (messages) {
       messages.replaceChildren();
     }
@@ -576,6 +609,179 @@
     }, 1600);
   }
 
+  function buildActionButton(iconName, label, ariaLabel) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "action-button";
+    button.appendChild(createIcon(iconName, "icon-sm"));
+
+    var span = document.createElement("span");
+    span.textContent = label;
+    button.appendChild(span);
+
+    if (ariaLabel) {
+      button.setAttribute("aria-label", ariaLabel);
+    }
+
+    return button;
+  }
+
+  function setActionLabel(button, iconName, label) {
+    button.replaceChildren(createIcon(iconName, "icon-sm"));
+
+    var span = document.createElement("span");
+    span.textContent = label;
+    button.appendChild(span);
+  }
+
+  function addNotice(assistant, kind, message, withRetry) {
+    var notice = document.createElement("div");
+    notice.className = "answer-notice answer-notice-" + kind;
+    notice.setAttribute("role", kind === "danger" ? "alert" : "status");
+
+    var icon = createIcon(kind === "danger" ? "alert" : "info", "icon-sm");
+    icon.classList.add("notice-icon");
+
+    var text = document.createElement("span");
+    text.className = "notice-text";
+    text.textContent = message;
+
+    notice.appendChild(icon);
+    notice.appendChild(text);
+
+    if (withRetry && assistant.question) {
+      var retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "notice-retry";
+      retry.appendChild(createIcon("retry", "icon-sm"));
+
+      var retryLabel = document.createElement("span");
+      retryLabel.textContent = "Retry";
+      retry.appendChild(retryLabel);
+
+      retry.addEventListener("click", function () {
+        sendQuestion(assistant.question, {
+          appendUser: false,
+          replaceRow: assistant.row
+        });
+      });
+
+      notice.appendChild(retry);
+    }
+
+    assistant.body.insertBefore(notice, assistant.content);
+    return notice;
+  }
+
+  function renderActions(assistant) {
+    if (assistant.actionsRow) {
+      return;
+    }
+
+    var row = document.createElement("div");
+    row.className = "message-actions";
+
+    var copy = buildActionButton("copy", "Copy", "Copy answer");
+    copy.addEventListener("click", function () {
+      markdown.copyText(assistant.text, function (ok) {
+        if (!ok) {
+          announce("Could not copy answer.");
+          return;
+        }
+
+        setActionLabel(copy, "check", "Copied");
+        copy.classList.add("is-success");
+        copy.setAttribute("aria-label", "Copied");
+        announce("Answer copied.");
+
+        window.setTimeout(function () {
+          setActionLabel(copy, "copy", "Copy");
+          copy.classList.remove("is-success");
+          copy.setAttribute("aria-label", "Copy answer");
+        }, 1500);
+      });
+    });
+
+    row.appendChild(copy);
+
+    var up = buildActionButton("thumbsUp", "Helpful", "Mark answer as helpful");
+    up.setAttribute("aria-pressed", "false");
+
+    var down = buildActionButton("thumbsDown", "Not helpful", "Mark answer as not helpful");
+    down.setAttribute("aria-pressed", "false");
+
+    function setFeedback(value) {
+      assistant.feedback = assistant.feedback === value ? null : value;
+      up.setAttribute("aria-pressed", assistant.feedback === "up" ? "true" : "false");
+      down.setAttribute("aria-pressed", assistant.feedback === "down" ? "true" : "false");
+      up.classList.toggle("is-active", assistant.feedback === "up");
+      down.classList.toggle("is-active", assistant.feedback === "down");
+
+      if (assistant.feedback) {
+        announce(
+          assistant.feedback === "up"
+            ? "Marked as helpful."
+            : "Marked as not helpful."
+        );
+      }
+    }
+
+    up.addEventListener("click", function () {
+      setFeedback("up");
+    });
+
+    down.addEventListener("click", function () {
+      setFeedback("down");
+    });
+
+    row.appendChild(up);
+    row.appendChild(down);
+
+    if (assistant.question) {
+      var regenerate = buildActionButton("retry", "Regenerate", "Regenerate answer");
+      regenerate.addEventListener("click", function () {
+        sendQuestion(assistant.question, {
+          appendUser: false,
+          replaceRow: assistant.row
+        });
+      });
+      row.appendChild(regenerate);
+    }
+
+    assistant.body.appendChild(row);
+    assistant.actionsRow = row;
+  }
+
+  function finalizeComplete(assistant, status) {
+    assistant.streaming = false;
+    paint(assistant);
+    renderSources(assistant);
+
+    if (status && status !== "answered") {
+      assistant.content.classList.add("is-warning");
+      addNotice(assistant, "warning", STATUS_LABELS[status] || status, false);
+    }
+
+    renderActions(assistant);
+    announce(status && status !== "answered" ? "No matching answer found." : "Answer complete.");
+  }
+
+  function finalizeInterrupted(assistant) {
+    assistant.streaming = false;
+    assistant.status.hidden = true;
+    paint(assistant);
+    addNotice(assistant, "warning", "Response interrupted.", true);
+    announce("Response interrupted.");
+  }
+
+  function finalizeError(assistant, message) {
+    assistant.streaming = false;
+    assistant.status.hidden = true;
+    assistant.content.hidden = true;
+    addNotice(assistant, "danger", message, true);
+    announce("Answer failed.");
+  }
+
   function paint(assistant) {
     if (!assistant) {
       return;
@@ -631,7 +837,8 @@
     });
   }
 
-  async function sendQuestion(rawQuestion) {
+  async function sendQuestion(rawQuestion, options) {
+    options = options || {};
     var question = String(rawQuestion || "").trim();
 
     if (!question || isStreaming) {
@@ -646,18 +853,30 @@
     lastQuestion = question;
     shouldFollow = true;
     showConversation();
-    appendUserMessage(question);
+
+    if (options.appendUser !== false) {
+      appendUserMessage(question);
+    }
+
+    if (options.replaceRow && options.replaceRow.parentNode) {
+      options.replaceRow.remove();
+    }
 
     if (composerInput) {
       composerInput.value = "";
       resizeComposer();
     }
 
-    isStreaming = true;
-    updateComposerState();
+    setStreaming(true);
+
+    var controller = new AbortController();
+    activeController = controller;
 
     var assistant = createAssistantMessage();
+    assistant.question = question;
     var gotToken = false;
+    var gotDone = false;
+    var status = null;
 
     try {
       await transport.ask(
@@ -683,28 +902,46 @@
             renderSources(assistant);
             applySourceMeta(assistant.content, assistant.sources);
           },
-          onDone: function () {
-            assistant.streaming = false;
-            paint(assistant);
-            renderSources(assistant);
-            announce("Answer complete.");
+          onDone: function (data) {
+            gotDone = true;
+            status = data && data.answer_status ? data.answer_status : null;
           }
         },
-        null
+        controller.signal
       );
+
+      if (!gotToken) {
+        throw new Error(
+          gotDone
+            ? "The assistant returned an empty answer."
+            : "The connection ended before an answer was received."
+        );
+      }
+
+      if (!gotDone) {
+        finalizeInterrupted(assistant);
+      } else {
+        finalizeComplete(assistant, status);
+      }
     } catch (error) {
-      assistant.streaming = false;
-      assistant.status.hidden = true;
-      assistant.content.hidden = false;
-      assistant.text =
-        error && error.message
-          ? error.message
-          : "The assistant is unavailable right now.";
-      paint(assistant);
-      assistant.content.classList.add("assistant-error");
+      if (error && error.name === "AbortError") {
+        finalizeInterrupted(assistant);
+      } else if (gotToken) {
+        finalizeInterrupted(assistant);
+      } else {
+        finalizeError(
+          assistant,
+          error && error.message
+            ? error.message
+            : "The assistant is unavailable right now."
+        );
+      }
     } finally {
-      isStreaming = false;
-      updateComposerState();
+      if (activeController === controller) {
+        activeController = null;
+      }
+
+      setStreaming(false);
 
       if (shouldFollow) {
         scrollToLatest();
@@ -780,9 +1017,14 @@
 
   if (sendButton) {
     sendButton.addEventListener("click", function () {
-      if (!isStreaming) {
-        sendQuestion(composerInput.value);
+      if (isStreaming) {
+        if (activeController) {
+          activeController.abort();
+        }
+        return;
       }
+
+      sendQuestion(composerInput.value);
     });
   }
 

@@ -1014,7 +1014,111 @@ ol {
   transform: translate(-50%, 0);
 }
 
-/* 8. Motion preferences */
+/* 8. Actions and states */
+.send-button.is-stop {
+  background: var(--text);
+  color: #ffffff;
+}
+
+.send-button.is-stop:hover:not(:disabled) {
+  background: #000000;
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.action-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  font-weight: 500;
+  transition: background-color var(--motion), border-color var(--motion), color var(--motion);
+}
+
+.action-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.action-button.is-active {
+  border-color: var(--accent-tint-border);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.action-button.is-success {
+  color: var(--success);
+}
+
+.answer-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 10px var(--space-3);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
+
+.answer-notice-warning {
+  border-color: #fedf89;
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.answer-notice-danger {
+  border-color: #fecdca;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.notice-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.notice-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.notice-retry {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-13);
+  font-weight: 500;
+}
+
+.notice-retry:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.assistant-content.is-warning {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--warning);
+}
+
+/* 9. Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

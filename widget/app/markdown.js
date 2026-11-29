@@ -48,27 +48,51 @@
   }
 
   function copyText(text, done) {
+    var settled = false;
+
+    function finish(ok) {
+      if (settled) {
+        return;
+      }
+
+      settled = true;
+      done(ok);
+    }
+
+    function legacyCopy() {
+      try {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        finish(ok);
+      } catch (error) {
+        finish(false);
+      }
+    }
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () {
-        done(false);
-      });
+      var timer = window.setTimeout(legacyCopy, 800);
+
+      navigator.clipboard.writeText(text).then(
+        function () {
+          window.clearTimeout(timer);
+          finish(true);
+        },
+        function () {
+          window.clearTimeout(timer);
+          legacyCopy();
+        }
+      );
       return;
     }
 
-    try {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      var ok = document.execCommand("copy");
-      document.body.removeChild(area);
-      done(ok);
-    } catch (error) {
-      done(false);
-    }
+    legacyCopy();
   }
 
   function buildCitationChip(ref) {
@@ -460,5 +484,5 @@
     return fragment;
   }
 
-  window.AskZalvanticMarkdown = { render: render };
+  window.AskZalvanticMarkdown = { render: render, copyText: copyText };
 })();
