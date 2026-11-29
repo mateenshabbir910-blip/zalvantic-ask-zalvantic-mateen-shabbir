@@ -535,10 +535,6 @@ ol {
   overflow-wrap: anywhere;
 }
 
-.assistant-error {
-  color: var(--danger);
-}
-
 .composer-dock {
   padding: 0 var(--space-6) calc(var(--space-4) + env(safe-area-inset-bottom));
   background: var(--bg);
