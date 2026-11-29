@@ -913,6 +913,11 @@ ol {
   background: var(--bg-hover);
 }
 
+.source-card-header:focus-visible,
+.code-copy:focus-visible {
+  outline-offset: -2px;
+}
+
 .source-number {
   display: inline-flex;
   min-width: 20px;
@@ -988,6 +993,7 @@ ol {
   bottom: calc(100% + 8px);
   left: 50%;
   z-index: 20;
+  display: none;
   width: max-content;
   max-width: 240px;
   padding: 6px 8px;
@@ -1002,16 +1008,13 @@ ol {
   line-height: 1.4;
   text-align: left;
   white-space: normal;
-  opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition: opacity var(--motion), transform var(--motion);
+  transform: translateX(-50%);
 }
 
 .citation-chip[data-title]:hover::after,
 .citation-chip[data-title]:focus-visible::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
+  display: block;
 }
 
 /* 8. Actions and states */
@@ -1118,7 +1121,29 @@ ol {
   border-left: 2px solid var(--warning);
 }
 
-/* 9. Motion preferences */
+/* 9. Touch and motion preferences */
+@media (max-width: 767px) {
+  .icon-button,
+  .code-copy {
+    width: 44px;
+    height: 44px;
+  }
+
+  .action-button,
+  .notice-retry,
+  .source-card-header {
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .citation-chip::before {
+    position: absolute;
+    inset: -12px -6px;
+    content: "";
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

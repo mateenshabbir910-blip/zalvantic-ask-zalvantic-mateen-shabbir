@@ -246,6 +246,10 @@
       sendButton.classList.toggle("is-stop", value);
     }
 
+    if (messages) {
+      messages.setAttribute("aria-busy", value ? "true" : "false");
+    }
+
     updateComposerState();
   }
 
