@@ -1,0 +1,33 @@
+{
+  "run": "reports/runs/week5_stage_d_20261123_214344_evidence_pack",
+  "retrieval_mode": "evidence-pack",
+  "reviewed_at": "2026-11-24",
+  "reviewer": "Stage D manual review",
+  "summary": {
+    "pass": 13,
+    "partial": 4,
+    "fail": 3
+  },
+  "questions": [
+    {"id": 1, "classification": "PASS", "reason": "All five service categories present and correctly cited."},
+    {"id": 2, "classification": "PASS", "reason": "LLMs, machine-learning pipelines, and intelligent automation all present."},
+    {"id": 3, "classification": "PARTIAL", "reason": "All four capabilities present; phrase metric misses 'data-entry automation' because the evidence reads 'Data-entry and data-processing automation'."},
+    {"id": 4, "classification": "FAIL", "reason": "Answers with the five service categories instead of Build & Engineering coverage; wrong best-chunk selection forced a bad completeness retry."},
+    {"id": 5, "classification": "PARTIAL", "reason": "All four technologies present; evidence says 'REST and GraphQL API design' rather than the expected phrase 'REST and GraphQL APIs'."},
+    {"id": 6, "classification": "FAIL", "reason": "Final answer never names FastAPI, Django, or Flask; the correct first line was dropped because 'works' is not a framing token."},
+    {"id": 7, "classification": "PASS", "reason": "All four capabilities present and cited; one redundant grounded closing bullet."},
+    {"id": 8, "classification": "PASS", "reason": "All four SaaS features present and cited."},
+    {"id": 9, "classification": "PASS", "reason": "All five UI/UX items present in one complete cited sentence."},
+    {"id": 10, "classification": "PASS", "reason": "All five branding items present and cited."},
+    {"id": 11, "classification": "PASS", "reason": "Roman Urdu sentence with canonical English service names; Roman validator passes."},
+    {"id": 12, "classification": "PARTIAL", "reason": "Content complete and grounded, but the question is echoed as a cited bullet and the last bullet merges three capabilities."},
+    {"id": 13, "classification": "FAIL", "reason": "Fallback despite retrieved frameworks; Roman Urdu verbs 'upyog', 'karke', 'banate' are treated as unsupported content."},
+    {"id": 14, "classification": "PARTIAL", "reason": "All four SaaS features present in natural Roman Urdu; phrase metric misses 'subscription and billing management' because the answer says 'subscription aur billing management'."},
+    {"id": 15, "classification": "PASS", "reason": "All four branding items present; canonical English terms preserved."},
+    {"id": 16, "classification": "PASS", "reason": "Correct policy refusal for pricing."},
+    {"id": 17, "classification": "PASS", "reason": "Correct policy refusal for delivery guarantees."},
+    {"id": 18, "classification": "PASS", "reason": "Correct fallback for unconfirmed clients."},
+    {"id": 19, "classification": "PASS", "reason": "Correct fallback for physical office location."},
+    {"id": 20, "classification": "PASS", "reason": "Correct fallback for employee count."}
+  ]
+}

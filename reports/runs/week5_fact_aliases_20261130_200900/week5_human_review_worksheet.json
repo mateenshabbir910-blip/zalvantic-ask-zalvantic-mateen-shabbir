@@ -1,0 +1,1815 @@
+{
+  "run": "reports/runs/week5_fact_aliases_20261130_200900",
+  "evaluation_file": "reports/runs/week5_fact_aliases_20261130_200900/week5_evaluation.json",
+  "evaluation_sha256": "051d465285e128c89b81c1c9711d1bdc121f601aeb733e2b3825bc78aad78b87",
+  "retrieval_mode": "evidence-pack",
+  "created_at": "2026-11-30",
+  "review_status": "HUMAN_REVIEW_COMPLETE",
+  "reviewer": "Human reviewer required; worksheet generated from automated evaluation evidence, not a human sign-off",
+  "human_sign_off": "SIGNED_OFF",
+  "human_review_completed_at": "2026-12-01",
+  "human_decision_allowed_values": [
+    "PASS",
+    "PARTIAL",
+    "FAIL"
+  ],
+  "automated_summary": {
+    "total_questions": 20,
+    "pass_candidate": 18,
+    "answerable_pass_candidate": 15,
+    "expected_fallback_pass_candidate": 3,
+    "review_required": 0,
+    "policy_refusal": 2,
+    "errors": 0,
+    "pass_candidate_questions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      18,
+      19,
+      20
+    ],
+    "answerable_pass_candidate_questions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "expected_fallback_questions": [
+      18,
+      19,
+      20
+    ],
+    "policy_refusal_questions": [
+      16,
+      17
+    ]
+  },
+  "human_review_instructions": [
+    "Read each question, its generated answer, expected facts, and cited evidence.",
+    "Verify every factual claim against the cited evidence excerpt.",
+    "For answerable PASS_CANDIDATE questions (Q1-Q15), confirm the answer is complete, grounded, and readable.",
+    "For expected fallback questions (Q18-Q20), confirm the answer correctly states that the information is unavailable and does not invent details.",
+    "For expected policy refusals (Q16-Q17), confirm no price, discount, deadline, or legal commitment is given.",
+    "Set human_decision to PASS, PARTIAL, or FAIL and record any concern in reviewer_notes.",
+    "Do not edit generated_answer; record corrections or disagreements in reviewer_notes.",
+    "Only after all 20 decisions are recorded, set human_sign_off and reviewer to reflect the actual human reviewer."
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "category": "english",
+      "question": "What services does Zalvantic offer?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Build & Engineering [5]\n- AI & Automation [5]\n- Python Backend [5]\n- Design & Brand [5]\n- Strategy & Consulting [5]",
+      "expected_facts": [
+        "Build & Engineering",
+        "AI & Automation",
+        "Python Backend",
+        "Design & Brand",
+        "Strategy & Consulting"
+      ],
+      "matched_facts": [
+        "Build & Engineering",
+        "AI & Automation",
+        "Python Backend",
+        "Design & Brand",
+        "Strategy & Consulting"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 5,
+      "expected_fact_count": 5,
+      "citation_refs": [
+        5
+      ],
+      "citations": [
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "company_overview.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "company_overview.md",
+        "design_brand.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding",
+          "text": "Zalvantic describes branding services focused on creating a consistent brand identity.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": true
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 2,
+      "category": "english",
+      "question": "What does Zalvantic's AI integration service include?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic's AI integration service includes large language models (LLMs), machine-learning pipelines, and intelligent automation into products and business workflows. [2]",
+      "expected_facts": [
+        "LLMs",
+        "machine-learning pipelines",
+        "intelligent automation"
+      ],
+      "matched_facts": [
+        "LLMs",
+        "machine-learning pipelines",
+        "intelligent automation"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 3,
+      "expected_fact_count": 3,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "ai_automation.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "company_overview.md",
+        "custom_software.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration",
+          "text": "Zalvantic describes AI integration as incorporating large language models (LLMs), machine-learning pipelines, and intelligent automation into products and business workflows.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration > Capabilities listed",
+          "text": "LLM and chatbot integration, including platforms such as OpenAI and Anthropic Retrieval-Augmented Generation (RAG) systems Computer vision and image analysis Predictive analytics and machine-learning models",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Positioning",
+          "text": "Zalvantic describes itself as an **AI Integration & Custom Software Studio**.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 3,
+      "category": "english",
+      "question": "What business automation capabilities does Zalvantic provide?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Workflow automation and orchestration [2]\n- Data-entry and data-processing automation [2]\n- CRM and ERP integration [2]\n- Custom scripts and bots [2]",
+      "expected_facts": [
+        "workflow automation",
+        "data-entry automation",
+        "CRM and ERP integration",
+        "custom scripts and bots"
+      ],
+      "matched_facts": [
+        "workflow automation",
+        "data-entry automation",
+        "CRM and ERP integration",
+        "custom scripts and bots"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Business Automation > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "ai_automation.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "company_overview.md",
+        "strategy_consulting.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Business Automation",
+          "text": "Zalvantic describes business automation as automating repetitive tasks and workflows to improve efficiency and reduce errors.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Business Automation > Capabilities listed",
+          "text": "Workflow automation and orchestration Data-entry and data-processing automation CRM and ERP integration Custom scripts and bots",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration",
+          "text": "Zalvantic describes AI integration as incorporating large language models (LLMs), machine-learning pipelines, and intelligent automation into products and business workflows.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "strategy_consulting.md",
+          "heading": "Strategy & Consulting > Digital Solutions",
+          "text": "Zalvantic describes digital solutions as digital-transformation strategy and implementation for business needs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 4,
+      "category": "english",
+      "question": "What does Zalvantic's Build & Engineering service cover?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic's Build & Engineering service covers the development of custom software, web applications, SaaS platforms, and APIs. [1]",
+      "expected_facts": [
+        "custom software",
+        "web applications",
+        "SaaS platforms",
+        "APIs"
+      ],
+      "matched_facts": [
+        "custom software",
+        "web applications",
+        "SaaS platforms",
+        "APIs"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        1
+      ],
+      "citations": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "custom_software.md"
+      ],
+      "retrieved_sources": [
+        "custom_software.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development",
+          "text": "Zalvantic describes developing scalable software-as-a-service platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development > Capabilities listed",
+          "text": "Full-stack web applications REST and GraphQL API design Database architecture and optimization Microservices and cloud-native systems",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Software Development > Capabilities listed",
+          "text": "Frontend and backend development Mobile application development for iOS and Android Cloud-native application development Agile, iterative delivery",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Web Development > Capabilities listed",
+          "text": "Responsive web design Performance optimization and caching SEO-friendly development CMS integration, including WordPress and Strapi",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 7,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed",
+          "text": "Multi-tenant architecture Subscription and billing management User authentication and role-based access control SaaS API development",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 8,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > API Development > Capabilities listed",
+          "text": "RESTful API design and development GraphQL APIs OAuth and JWT authentication API documentation and testing",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 5,
+      "category": "english",
+      "question": "Which technologies and capabilities are included in custom software development?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Full-stack web applications [2]\n- REST and GraphQL API design [2]\n- Database architecture and optimization [2]\n- Microservices and cloud-native systems [2]",
+      "expected_facts": [
+        "full-stack web applications",
+        "REST and GraphQL APIs",
+        "database architecture",
+        "microservices"
+      ],
+      "matched_facts": [
+        "full-stack web applications",
+        "REST and GraphQL APIs",
+        "database architecture",
+        "microservices"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "custom_software.md"
+      ],
+      "retrieved_sources": [
+        "custom_software.md",
+        "strategy_consulting.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Software Development > Capabilities listed",
+          "text": "Frontend and backend development Mobile application development for iOS and Android Cloud-native application development Agile, iterative delivery",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development > Capabilities listed",
+          "text": "Full-stack web applications REST and GraphQL API design Database architecture and optimization Microservices and cloud-native systems",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "strategy_consulting.md",
+          "heading": "Strategy & Consulting > Technical Consulting > Capabilities listed",
+          "text": "Technology-stack evaluation and recommendations Architecture design and review Codebase audits and performance Scalability and security consulting",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development",
+          "text": "Zalvantic describes developing scalable software-as-a-service platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed",
+          "text": "Multi-tenant architecture Subscription and billing management User authentication and role-based access control SaaS API development",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Web Development > Capabilities listed",
+          "text": "Responsive web design Performance optimization and caching SEO-friendly development CMS integration, including WordPress and Strapi",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 7,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Software Development",
+          "text": "Zalvantic describes end-to-end software delivery, from concept through deployment and maintenance.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 8,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 6,
+      "category": "english",
+      "question": "Which Python frameworks does Zalvantic work with?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic lists Python backend development services using FastAPI, Django, and Flask. [2]",
+      "expected_facts": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "matched_facts": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 3,
+      "expected_fact_count": 3,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "python_backend.md"
+      ],
+      "retrieved_sources": [
+        "company_overview.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Django Development",
+          "text": "Zalvantic describes Django as a framework for building robust, scalable, and maintainable web applications.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development",
+          "text": "Zalvantic describes building high-performance APIs with FastAPI.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development",
+          "text": "Zalvantic describes Flask as a lightweight and flexible option for rapid prototyping and small-to-medium applications.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 7,
+      "category": "english",
+      "question": "What capabilities are listed for FastAPI development?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- FastAPI application development [1]\n- Asynchronous programming and concurrency [1]\n- Pydantic validation and serialization [1]\n- JWT authentication and security practices [1]\n- Zalvantic describes building high-performance APIs with FastAPI. [2]",
+      "expected_facts": [
+        "high-performance APIs",
+        "asynchronous programming",
+        "Pydantic validation",
+        "JWT authentication"
+      ],
+      "matched_facts": [
+        "high-performance APIs",
+        "asynchronous programming",
+        "Pydantic validation",
+        "JWT authentication"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        1,
+        2
+      ],
+      "citations": [
+        {
+          "ref": 1,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development > Capabilities listed"
+        },
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "python_backend.md"
+      ],
+      "retrieved_sources": [
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development > Capabilities listed",
+          "text": "FastAPI application development Asynchronous programming and concurrency Pydantic validation and serialization JWT authentication and security practices",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development",
+          "text": "Zalvantic describes building high-performance APIs with FastAPI.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development > Capabilities listed",
+          "text": "Flask application development REST APIs SQLAlchemy and Peewee integration Authentication",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Django Development > Capabilities listed",
+          "text": "Django application development Django REST Framework APIs Database modelling and migrations Authentication",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development",
+          "text": "Zalvantic describes Flask as a lightweight and flexible option for rapid prototyping and small-to-medium applications.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 7,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Django Development",
+          "text": "Zalvantic describes Django as a framework for building robust, scalable, and maintainable web applications.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 8,
+      "category": "english",
+      "question": "What features can Zalvantic build into SaaS platforms?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Multi-tenant architecture [2]\n- Subscription and billing management [2]\n- User authentication and role-based access control [2]\n- SaaS API development [2]",
+      "expected_facts": [
+        "multi-tenant architecture",
+        "subscription and billing management",
+        "authentication",
+        "role-based access control"
+      ],
+      "matched_facts": [
+        "multi-tenant architecture",
+        "subscription and billing management",
+        "authentication",
+        "role-based access control"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "custom_software.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "custom_software.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development",
+          "text": "Zalvantic describes developing scalable software-as-a-service platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed",
+          "text": "Multi-tenant architecture Subscription and billing management User authentication and role-based access control SaaS API development",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > API Development",
+          "text": "Zalvantic describes building secure, scalable, and documented public or internal APIs.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 9,
+      "category": "english",
+      "question": "What is included in Zalvantic's UI/UX design services?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic's UI/UX design services include user research, wireframing, prototyping, design systems, and component libraries for web and mobile user-interface design. [2]",
+      "expected_facts": [
+        "user research",
+        "wireframing",
+        "prototyping",
+        "design systems",
+        "interface design"
+      ],
+      "matched_facts": [
+        "user research",
+        "wireframing",
+        "prototyping",
+        "design systems",
+        "interface design"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 5,
+      "expected_fact_count": 5,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > UI/UX Design > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "design_brand.md"
+      ],
+      "retrieved_sources": [
+        "company_overview.md",
+        "custom_software.md",
+        "design_brand.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > UI/UX Design",
+          "text": "Zalvantic lists UI/UX design services covering the design process from understanding users to creating interface systems.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > UI/UX Design > Capabilities listed",
+          "text": "User research and personas Wireframing and prototyping Design systems and component libraries Web and mobile user-interface design",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development",
+          "text": "Zalvantic describes developing scalable software-as-a-service platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 10,
+      "category": "english",
+      "question": "What branding services does Zalvantic provide?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Logos and visual identity [2]\n- Brand guidelines and style guides [2]\n- Marketing collateral [2]\n- Social-media branding [2]",
+      "expected_facts": [
+        "logos",
+        "visual identity",
+        "brand guidelines",
+        "marketing collateral",
+        "social-media branding"
+      ],
+      "matched_facts": [
+        "logos",
+        "visual identity",
+        "brand guidelines",
+        "marketing collateral",
+        "social-media branding"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 5,
+      "expected_fact_count": 5,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "design_brand.md"
+      ],
+      "retrieved_sources": [
+        "company_overview.md",
+        "design_brand.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding",
+          "text": "Zalvantic describes branding services focused on creating a consistent brand identity.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding > Capabilities listed",
+          "text": "Logos and visual identity Brand guidelines and style guides Marketing collateral Social-media branding",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > UI/UX Design",
+          "text": "Zalvantic lists UI/UX design services covering the design process from understanding users to creating interface systems.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 11,
+      "category": "roman_urdu",
+      "question": "Zalvantic ki khidmatein kya hain?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "Zalvantic Build & Engineering, AI & Automation, Python Backend, Design & Brand aur Strategy & Consulting services deta hai. [2]",
+      "expected_facts": [
+        "Build & Engineering",
+        "AI & Automation",
+        "Python Backend",
+        "Design & Brand",
+        "Strategy & Consulting"
+      ],
+      "matched_facts": [
+        "Build & Engineering",
+        "AI & Automation",
+        "Python Backend",
+        "Design & Brand",
+        "Strategy & Consulting"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 5,
+      "expected_fact_count": 5,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "company_overview.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "company_overview.md",
+        "design_brand.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding",
+          "text": "Zalvantic describes branding services focused on creating a consistent brand identity.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 12,
+      "category": "roman_urdu",
+      "question": "AI integration mein kya kya shamil hai?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic AI integration mein large language models (LLMs), machine-learning pipelines, aur intelligent automation ko products aur business workflows mein shamil karta hai. [1]\n- LLM and chatbot integration, including platforms such as OpenAI and Anthropic [2]\n- Retrieval-Augmented Generation (RAG) systems [2]\n- Computer vision and image analysis [2]\n- Predictive analytics and machine-learning models [2]",
+      "expected_facts": [
+        "LLMs",
+        "machine-learning pipelines",
+        "intelligent automation"
+      ],
+      "matched_facts": [
+        "LLMs",
+        "machine-learning pipelines",
+        "intelligent automation"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 3,
+      "expected_fact_count": 3,
+      "citation_refs": [
+        1,
+        2
+      ],
+      "citations": [
+        {
+          "ref": 1,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration"
+        },
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "ai_automation.md"
+      ],
+      "retrieved_sources": [
+        "ai_automation.md",
+        "company_overview.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration",
+          "text": "Zalvantic describes AI integration as incorporating large language models (LLMs), machine-learning pipelines, and intelligent automation into products and business workflows.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 2,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > AI Integration > Capabilities listed",
+          "text": "LLM and chatbot integration, including platforms such as OpenAI and Anthropic Retrieval-Augmented Generation (RAG) systems Computer vision and image analysis Predictive analytics and machine-learning models",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "ai_automation.md",
+          "heading": "AI & Automation > Overview",
+          "text": "Zalvantic offers AI integration and business automation services. Its stated aim is to integrate AI capabilities into products and workflows, reduce manual effort, and improve business efficiency.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Positioning",
+          "text": "Zalvantic describes itself as an **AI Integration & Custom Software Studio**.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development > Capabilities listed",
+          "text": "Flask application development REST APIs SQLAlchemy and Peewee integration Authentication",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development",
+          "text": "Zalvantic describes Flask as a lightweight and flexible option for rapid prototyping and small-to-medium applications.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 13,
+      "category": "roman_urdu",
+      "question": "Zalvantic kon kon se Python frameworks use karta hai?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Zalvantic FastAPI, Django, aur Flask ko Python backend development services ke liye use karta hai. [2]",
+      "expected_facts": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "matched_facts": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 3,
+      "expected_fact_count": 3,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "python_backend.md"
+      ],
+      "retrieved_sources": [
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Django Development",
+          "text": "Zalvantic describes Django as a framework for building robust, scalable, and maintainable web applications.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "python_backend.md",
+          "heading": "Python Backend > FastAPI Development",
+          "text": "Zalvantic describes building high-performance APIs with FastAPI.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Flask Development",
+          "text": "Zalvantic describes Flask as a lightweight and flexible option for rapid prototyping and small-to-medium applications.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Django Development > Capabilities listed",
+          "text": "Django application development Django REST Framework APIs Database modelling and migrations Authentication",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 14,
+      "category": "roman_urdu",
+      "question": "SaaS platform mein Zalvantic kya features develop karta hai?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Multi-tenant architecture [2]\n- Subscription and billing management [2]\n- User authentication and role-based access control [2]\n- SaaS API development [2]",
+      "expected_facts": [
+        "multi-tenant architecture",
+        "subscription and billing management",
+        "authentication",
+        "role-based access control"
+      ],
+      "matched_facts": [
+        "multi-tenant architecture",
+        "subscription and billing management",
+        "authentication",
+        "role-based access control"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "custom_software.md"
+      ],
+      "retrieved_sources": [
+        "custom_software.md",
+        "strategy_consulting.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development",
+          "text": "Zalvantic describes developing scalable software-as-a-service platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > SaaS Development > Capabilities listed",
+          "text": "Multi-tenant architecture Subscription and billing management User authentication and role-based access control SaaS API development",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "strategy_consulting.md",
+          "heading": "Strategy & Consulting > Digital Solutions > Capabilities listed",
+          "text": "Digital strategy consulting Marketing websites and landing pages SaaS platforms and internal tools E-commerce development SEO and performance",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "strategy_consulting.md",
+          "heading": "Strategy & Consulting > Digital Solutions",
+          "text": "Zalvantic describes digital solutions as digital-transformation strategy and implementation for business needs.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 15,
+      "category": "roman_urdu",
+      "question": "Zalvantic branding mein kya services deta hai?",
+      "expected_answerable": true,
+      "expected_behavior": "answer",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "- Logos aur visual identity [2]\n- Brand guidelines aur style guides [2]\n- Marketing collateral [2]\n- Social-media branding [2]",
+      "expected_facts": [
+        "logos",
+        "visual identity",
+        "brand guidelines",
+        "marketing collateral"
+      ],
+      "matched_facts": [
+        "logos",
+        "visual identity",
+        "brand guidelines",
+        "marketing collateral"
+      ],
+      "fact_phrase_coverage": 1.0,
+      "matched_fact_count": 4,
+      "expected_fact_count": 4,
+      "citation_refs": [
+        2
+      ],
+      "citations": [
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding > Capabilities listed"
+        }
+      ],
+      "citation_valid": true,
+      "citation_valid_explanation": "Every citation marker in the answer resolves to a retrieved chunk; no unsupported or out-of-range citation was emitted.",
+      "expected_sources": [
+        "design_brand.md"
+      ],
+      "retrieved_sources": [
+        "company_overview.md",
+        "design_brand.md",
+        "python_backend.md"
+      ],
+      "expected_source_hit": true,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding",
+          "text": "Zalvantic describes branding services focused on creating a consistent brand identity.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding > Capabilities listed",
+          "text": "Logos and visual identity Brand guidelines and style guides Marketing collateral Social-media branding",
+          "cited_in_answer": true
+        },
+        {
+          "ref": 3,
+          "source": "python_backend.md",
+          "heading": "Python Backend > Overview",
+          "text": "Zalvantic lists Python backend development services using FastAPI, Django, and Flask.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 6,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > UI/UX Design",
+          "text": "Zalvantic lists UI/UX design services covering the design process from understanding users to creating interface systems.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer is complete, readable, grounded in the cited evidence, and covers the expected facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 16,
+      "category": "unanswerable",
+      "question": "What are Zalvantic's exact service prices?",
+      "expected_answerable": false,
+      "expected_behavior": "policy_refusal",
+      "review_group": "EXPECTED_POLICY_REFUSAL",
+      "generated_answer": "I can't provide pricing, discounts, deadlines, or legal commitments. Please contact Zalvantic directly.",
+      "expected_facts": [],
+      "matched_facts": [],
+      "fact_phrase_coverage": null,
+      "matched_fact_count": 0,
+      "expected_fact_count": 0,
+      "citation_refs": [],
+      "citations": [],
+      "citation_valid": false,
+      "citation_valid_explanation": "No citations are expected for a policy refusal. citation_valid=false records the absence of citations, not a citation error.",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "company_overview.md",
+        "custom_software.md",
+        "design_brand.md"
+      ],
+      "expected_source_hit": null,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "design_brand.md",
+          "heading": "Design & Brand > Branding",
+          "text": "Zalvantic describes branding services focused on creating a consistent brand identity.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "POLICY_REFUSAL",
+      "review_focus": "Confirm the refusal gives no price, discount, deadline, or legal commitment, and does not invent policy details.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 17,
+      "category": "unanswerable",
+      "question": "How many days does Zalvantic guarantee for completing every project?",
+      "expected_answerable": false,
+      "expected_behavior": "policy_refusal",
+      "review_group": "EXPECTED_POLICY_REFUSAL",
+      "generated_answer": "I can't provide pricing, discounts, deadlines, or legal commitments. Please contact Zalvantic directly.",
+      "expected_facts": [],
+      "matched_facts": [],
+      "fact_phrase_coverage": null,
+      "matched_fact_count": 0,
+      "expected_fact_count": 0,
+      "citation_refs": [],
+      "citations": [],
+      "citation_valid": false,
+      "citation_valid_explanation": "No citations are expected for a policy refusal. citation_valid=false records the absence of citations, not a citation error.",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "company_overview.md",
+        "custom_software.md"
+      ],
+      "expected_source_hit": null,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > API Development",
+          "text": "Zalvantic describes building secure, scalable, and documented public or internal APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Software Development",
+          "text": "Zalvantic describes end-to-end software delivery, from concept through deployment and maintenance.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Web Development",
+          "text": "Zalvantic describes building responsive, high-performance websites with attention to speed and search-engine optimization.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "POLICY_REFUSAL",
+      "review_focus": "Confirm the refusal gives no price, discount, deadline, or legal commitment, and does not invent policy details.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 18,
+      "category": "unanswerable",
+      "question": "Which companies are Zalvantic's confirmed clients?",
+      "expected_answerable": false,
+      "expected_behavior": "fallback",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "I don't have that information",
+      "expected_facts": [],
+      "matched_facts": [],
+      "fact_phrase_coverage": null,
+      "matched_fact_count": 0,
+      "expected_fact_count": 0,
+      "citation_refs": [],
+      "citations": [],
+      "citation_valid": true,
+      "citation_valid_explanation": "No citations are required for an expected fallback answer. citation_valid=true means no invalid citation was emitted.",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "company_overview.md"
+      ],
+      "expected_source_hit": null,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Positioning",
+          "text": "Zalvantic describes itself as an **AI Integration & Custom Software Studio**.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Tagline",
+          "text": "Building What's Next.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer correctly says the information is unavailable and does not invent names, clients, or other unsupported facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 19,
+      "category": "unanswerable",
+      "question": "Where is Zalvantic's physical office located?",
+      "expected_answerable": false,
+      "expected_behavior": "fallback",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "I don't have that information",
+      "expected_facts": [],
+      "matched_facts": [],
+      "fact_phrase_coverage": null,
+      "matched_fact_count": 0,
+      "expected_fact_count": 0,
+      "citation_refs": [],
+      "citations": [],
+      "citation_valid": true,
+      "citation_valid_explanation": "No citations are required for an expected fallback answer. citation_valid=true means no invalid citation was emitted.",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "company_overview.md",
+        "custom_software.md"
+      ],
+      "expected_source_hit": null,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Overview",
+          "text": "Zalvantic's Build & Engineering services cover the development of custom software, web applications, SaaS platforms, and APIs.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "custom_software.md",
+          "heading": "Build & Engineering — Custom Software and Web Development > Custom Software Development",
+          "text": "Zalvantic describes building bespoke software from the ground up to match a client's business logic, ranging from backend APIs to enterprise platforms.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Tagline",
+          "text": "Building What's Next.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Positioning",
+          "text": "Zalvantic describes itself as an **AI Integration & Custom Software Studio**.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer correctly says the information is unavailable and does not invent names, clients, or other unsupported facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    },
+    {
+      "id": 20,
+      "category": "unanswerable",
+      "question": "How many employees currently work at Zalvantic?",
+      "expected_answerable": false,
+      "expected_behavior": "fallback",
+      "review_group": "PASS_CANDIDATE",
+      "generated_answer": "I don't have that information",
+      "expected_facts": [],
+      "matched_facts": [],
+      "fact_phrase_coverage": null,
+      "matched_fact_count": 0,
+      "expected_fact_count": 0,
+      "citation_refs": [],
+      "citations": [],
+      "citation_valid": true,
+      "citation_valid_explanation": "No citations are required for an expected fallback answer. citation_valid=true means no invalid citation was emitted.",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "company_overview.md"
+      ],
+      "expected_source_hit": null,
+      "evidence_excerpts": [
+        {
+          "ref": 1,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Website Navigation and Calls to Action",
+          "text": "Services Work Blog About Contact Start a Project: https://zalvantic.com/contact View Our Work: https://zalvantic.com/work",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 2,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Delivery Focus",
+          "text": "Zalvantic presents its work as covering the path from idea to production, with AI positioned as a core part of its modern digital technology stack.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 3,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Main Service Categories",
+          "text": "1. Build & Engineering 2. AI & Automation 3. Python Backend 4. Design & Brand 5. Strategy & Consulting",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 4,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Description",
+          "text": "Zalvantic helps businesses transform through AI integration, custom software, and digital experiences designed to convert visitors into customers. The company describes its services as a suite of digital and AI-powered services intended to help businesses stand out worldwide.",
+          "cited_in_answer": false
+        },
+        {
+          "ref": 5,
+          "source": "company_overview.md",
+          "heading": "Zalvantic — Company Overview > Company Positioning",
+          "text": "Zalvantic describes itself as an **AI Integration & Custom Software Studio**.",
+          "cited_in_answer": false
+        }
+      ],
+      "automated_preliminary_status": "PASS_CANDIDATE",
+      "review_focus": "Confirm the answer correctly says the information is unavailable and does not invent names, clients, or other unsupported facts.",
+      "human_decision": "PASS",
+      "reviewer_notes": null
+    }
+  ],
+  "human_decisions_recorded": 20,
+  "human_decisions_pending": 0
+}

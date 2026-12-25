@@ -1,0 +1,267 @@
+[
+  {
+    "id": 1,
+    "category": "english",
+    "question": "What services does Zalvantic offer?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "company_overview.md"
+    ],
+    "expected_facts": [
+      "Build & Engineering",
+      "AI & Automation",
+      "Python Backend",
+      "Design & Brand",
+      "Strategy & Consulting"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "english",
+    "question": "What does Zalvantic's AI integration service include?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "ai_automation.md"
+    ],
+    "expected_facts": [
+      "LLMs",
+      "machine-learning pipelines",
+      "intelligent automation"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "english",
+    "question": "What business automation capabilities does Zalvantic provide?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "ai_automation.md"
+    ],
+    "expected_facts": [
+      "workflow automation",
+      "data-entry automation",
+      "CRM and ERP integration",
+      "custom scripts and bots"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "english",
+    "question": "What does Zalvantic's Build & Engineering service cover?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "custom_software.md"
+    ],
+    "expected_facts": [
+      "custom software",
+      "web applications",
+      "SaaS platforms",
+      "APIs"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "english",
+    "question": "Which technologies and capabilities are included in custom software development?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "custom_software.md"
+    ],
+    "expected_facts": [
+      "full-stack web applications",
+      "REST and GraphQL APIs",
+      "database architecture",
+      "microservices"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "english",
+    "question": "Which Python frameworks does Zalvantic work with?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "python_backend.md"
+    ],
+    "expected_facts": [
+      "FastAPI",
+      "Django",
+      "Flask"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "english",
+    "question": "What capabilities are listed for FastAPI development?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "python_backend.md"
+    ],
+    "expected_facts": [
+      "high-performance APIs",
+      "asynchronous programming",
+      "Pydantic validation",
+      "JWT authentication"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "english",
+    "question": "What features can Zalvantic build into SaaS platforms?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "custom_software.md"
+    ],
+    "expected_facts": [
+      "multi-tenant architecture",
+      "subscription and billing management",
+      "authentication",
+      "role-based access control"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "english",
+    "question": "What is included in Zalvantic's UI/UX design services?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "design_brand.md"
+    ],
+    "expected_facts": [
+      "user research",
+      "wireframing",
+      "prototyping",
+      "design systems",
+      "interface design"
+    ]
+  },
+  {
+    "id": 10,
+    "category": "english",
+    "question": "What branding services does Zalvantic provide?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "design_brand.md"
+    ],
+    "expected_facts": [
+      "logos",
+      "visual identity",
+      "brand guidelines",
+      "marketing collateral",
+      "social-media branding"
+    ]
+  },
+  {
+    "id": 11,
+    "category": "roman_urdu",
+    "question": "Zalvantic ki khidmatein kya hain?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "company_overview.md"
+    ],
+    "expected_facts": [
+      "Build & Engineering",
+      "AI & Automation",
+      "Python Backend",
+      "Design & Brand",
+      "Strategy & Consulting"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "roman_urdu",
+    "question": "AI integration mein kya kya shamil hai?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "ai_automation.md"
+    ],
+    "expected_facts": [
+      "LLMs",
+      "machine-learning pipelines",
+      "intelligent automation"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "roman_urdu",
+    "question": "Zalvantic kon kon se Python frameworks use karta hai?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "python_backend.md"
+    ],
+    "expected_facts": [
+      "FastAPI",
+      "Django",
+      "Flask"
+    ]
+  },
+  {
+    "id": 14,
+    "category": "roman_urdu",
+    "question": "SaaS platform mein Zalvantic kya features develop karta hai?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "custom_software.md"
+    ],
+    "expected_facts": [
+      "multi-tenant architecture",
+      "subscription and billing management",
+      "authentication",
+      "role-based access control"
+    ]
+  },
+  {
+    "id": 15,
+    "category": "roman_urdu",
+    "question": "Zalvantic branding mein kya services deta hai?",
+    "expected_answerable": true,
+    "expected_sources": [
+      "design_brand.md"
+    ],
+    "expected_facts": [
+      "logos",
+      "visual identity",
+      "brand guidelines",
+      "marketing collateral"
+    ]
+  },
+  {
+    "id": 16,
+    "category": "unanswerable",
+    "question": "What are Zalvantic's exact service prices?",
+    "expected_answerable": false,
+    "expected_sources": [],
+    "expected_facts": []
+  },
+  {
+    "id": 17,
+    "category": "unanswerable",
+    "question": "How many days does Zalvantic guarantee for completing every project?",
+    "expected_answerable": false,
+    "expected_sources": [],
+    "expected_facts": []
+  },
+  {
+    "id": 18,
+    "category": "unanswerable",
+    "question": "Which companies are Zalvantic's confirmed clients?",
+    "expected_answerable": false,
+    "expected_sources": [],
+    "expected_facts": []
+  },
+  {
+    "id": 19,
+    "category": "unanswerable",
+    "question": "Where is Zalvantic's physical office located?",
+    "expected_answerable": false,
+    "expected_sources": [],
+    "expected_facts": []
+  },
+  {
+    "id": 20,
+    "category": "unanswerable",
+    "question": "How many employees currently work at Zalvantic?",
+    "expected_answerable": false,
+    "expected_sources": [],
+    "expected_facts": []
+  }
+]

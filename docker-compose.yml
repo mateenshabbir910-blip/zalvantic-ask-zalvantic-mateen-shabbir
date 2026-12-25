@@ -1,0 +1,94 @@
+name: ask-zalvantic
+
+# Two long-running services (Ollama + API) and one one-shot model loader.
+# Only the API is published to the host, and only on loopback.
+#
+# First start:
+#   docker compose up --build
+#
+# The model-init service downloads the generation model into the shared
+# `ollama_models` volume. The API starts only after that model is present and
+# Ollama is healthy. On later starts the download is skipped.
+
+services:
+  ollama:
+    # Pin a specific tag or digest for reproducible deployments.
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      # Listen on all interfaces inside the Compose network. This is not a
+      # published host port.
+      OLLAMA_HOST: 0.0.0.0:11434
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    # The Ollama port is intentionally not published. The API reaches it over
+    # the Compose network at http://ollama:11434.
+
+  model-init:
+    image: ollama/ollama:latest
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    # Compose substitutes ASKZ_OLLAMA_MODEL from the host environment or .env.
+    command: ["ollama pull ${ASKZ_OLLAMA_MODEL:-llama3.2:1b}"]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ask-zalvantic:local
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+    environment:
+      ASKZ_HOST: 0.0.0.0
+      ASKZ_PORT: "8000"
+      ASKZ_OLLAMA_URL: http://ollama:11434
+      ASKZ_OLLAMA_MODEL: ${ASKZ_OLLAMA_MODEL:-llama3.2:1b}
+      ASKZ_EMBEDDING_MODEL: ${ASKZ_EMBEDDING_MODEL:-intfloat/multilingual-e5-small}
+      ASKZ_TOP_K: ${ASKZ_TOP_K:-5}
+      ASKZ_CANDIDATE_K: ${ASKZ_CANDIDATE_K:-20}
+      ASKZ_RRF_K: ${ASKZ_RRF_K:-60}
+      ASKZ_GENERATION_TIMEOUT: ${ASKZ_GENERATION_TIMEOUT:-120}
+      ASKZ_MODEL_CHECK_TIMEOUT: ${ASKZ_MODEL_CHECK_TIMEOUT:-1.5}
+      ASKZ_CHAT_RATE_LIMIT: ${ASKZ_CHAT_RATE_LIMIT:-10/minute}
+      ASKZ_RATE_LIMIT_ENABLED: ${ASKZ_RATE_LIMIT_ENABLED:-true}
+      ASKZ_MAX_QUESTION_CHARS: ${ASKZ_MAX_QUESTION_CHARS:-2000}
+      ASKZ_UNANSWERED_PAGE_SIZE: ${ASKZ_UNANSWERED_PAGE_SIZE:-200}
+      ASKZ_DATABASE_PATH: /app/data/analytics/askz_analytics.db
+      ASKZ_CORS_ORIGINS: ${ASKZ_CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000,http://127.0.0.1:5500,http://localhost:5500,null}
+      ASKZ_CORS_ALLOW_PRIVATE_NETWORK: ${ASKZ_CORS_ALLOW_PRIVATE_NETWORK:-true}
+      ASKZ_ADMIN_TOKEN: ${ASKZ_ADMIN_TOKEN:-}
+      HF_HOME: /app/.cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /app/.cache/sentence-transformers
+    ports:
+      # Loopback only: the API and its local admin route are not exposed to the
+      # LAN by default.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Mount only the analytics subdirectory so the copied knowledge base at
+      # /app/data/raw stays visible inside the container.
+      - askz_data:/app/data/analytics
+      - askz_hf_cache:/app/.cache/huggingface
+      - askz_st_cache:/app/.cache/sentence-transformers
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  ollama_models:
+  askz_data:
+  askz_hf_cache:
+  askz_st_cache:

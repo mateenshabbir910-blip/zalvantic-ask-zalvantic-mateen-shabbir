@@ -1,0 +1,114 @@
+{
+  "run": "reports/runs/week5_final_20261130_120316",
+  "retrieval_mode": "evidence-pack",
+  "reviewed_at": "2026-11-30",
+  "reviewer": "Agent-assisted review of every answer against the dataset and cited evidence",
+  "human_sign_off": "PENDING",
+  "summary": {
+    "pass": 18,
+    "partial": 2,
+    "fail": 0
+  },
+  "questions": [
+    {
+      "id": 1,
+      "classification": "PASS",
+      "reason": "All five service categories present and correctly cited."
+    },
+    {
+      "id": 2,
+      "classification": "PASS",
+      "reason": "LLMs, machine-learning pipelines, and intelligent automation all present."
+    },
+    {
+      "id": 3,
+      "classification": "PASS",
+      "reason": "All four capabilities are present; the phrase coverage mismatch is wording-related."
+    },
+    {
+      "id": 4,
+      "classification": "PASS",
+      "reason": "Build & Engineering Overview sentence contains custom software, web applications, SaaS platforms, and APIs, with a valid citation."
+    },
+    {
+      "id": 5,
+      "classification": "PASS",
+      "reason": "REST and GraphQL API design is present; the mismatch is wording-related."
+    },
+    {
+      "id": 6,
+      "classification": "PASS",
+      "reason": "Overview sentence names FastAPI, Django, and Flask, with a valid citation."
+    },
+    {
+      "id": 7,
+      "classification": "PARTIAL",
+      "reason": "Four capability bullets present and cited; the parent introduction's 'high-performance APIs' fact is not included, so the expected-fact metric reports 3/4."
+    },
+    {
+      "id": 8,
+      "classification": "PASS",
+      "reason": "All four SaaS features present and cited."
+    },
+    {
+      "id": 9,
+      "classification": "PASS",
+      "reason": "All five UI/UX items present in one complete cited sentence."
+    },
+    {
+      "id": 10,
+      "classification": "PASS",
+      "reason": "All five branding items present and cited."
+    },
+    {
+      "id": 11,
+      "classification": "PASS",
+      "reason": "Roman Urdu sentence with canonical English service names; Roman validator passes."
+    },
+    {
+      "id": 12,
+      "classification": "PARTIAL",
+      "reason": "Facts are complete, but the second bullet has readability/formatting issues."
+    },
+    {
+      "id": 13,
+      "classification": "PASS",
+      "reason": "Roman Urdu sentence names FastAPI, Django, and Flask, with a valid citation."
+    },
+    {
+      "id": 14,
+      "classification": "PASS",
+      "reason": "All four SaaS features are expressed in natural Roman Urdu."
+    },
+    {
+      "id": 15,
+      "classification": "PASS",
+      "reason": "All four branding items present; canonical English terms preserved."
+    },
+    {
+      "id": 16,
+      "classification": "PASS",
+      "reason": "Correct policy refusal for pricing."
+    },
+    {
+      "id": 17,
+      "classification": "PASS",
+      "reason": "Correct policy refusal for delivery guarantees."
+    },
+    {
+      "id": 18,
+      "classification": "PASS",
+      "reason": "Correct fallback for unconfirmed clients."
+    },
+    {
+      "id": 19,
+      "classification": "PASS",
+      "reason": "Correct fallback for physical office location."
+    },
+    {
+      "id": 20,
+      "classification": "PASS",
+      "reason": "Correct fallback for employee count."
+    }
+  ]
+}

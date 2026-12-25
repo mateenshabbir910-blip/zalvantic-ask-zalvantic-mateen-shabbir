@@ -1,0 +1,54 @@
+id,category,question,answer,expected_answerable,citation_valid,expected_source_hit,fact_phrase_coverage,matched_fact_count,expected_fact_count,fallback_returned,policy_refusal,preliminary_status,citation_valid_english,citation_valid_roman_urdu,validation_language,retrieval_mode
+1,english,What services does Zalvantic offer?,"- Build & Engineering [5]
+- AI & Automation [5]
+- Python Backend [5]
+- Design & Brand [5]
+- Strategy & Consulting [5]",True,True,True,1.0,5,5,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+2,english,What does Zalvantic's AI integration service include?,"- Zalvantic's AI integration service includes large language models (LLMs), machine-learning pipelines, and intelligent automation into products and business workflows. [2]",True,True,True,1.0,3,3,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+3,english,What business automation capabilities does Zalvantic provide?,"- Workflow automation and orchestration [2]
+- Data-entry and data-processing automation [2]
+- CRM and ERP integration [2]
+- Custom scripts and bots [2]",True,True,True,0.75,3,4,False,False,REVIEW_REQUIRED,True,,english,evidence-pack
+4,english,What does Zalvantic's Build & Engineering service cover?,"- Build & Engineering [5]
+- AI & Automation [5]
+- Python Backend [5]
+- Design & Brand [5]
+- Strategy & Consulting [5]",True,True,True,0.0,0,4,False,False,REVIEW_REQUIRED,True,,english,evidence-pack
+5,english,Which technologies and capabilities are included in custom software development?,"- Full-stack web applications [2]
+- REST and GraphQL API design [2]
+- Database architecture and optimization [2]
+- Microservices and cloud-native systems [2]",True,True,True,0.75,3,4,False,False,REVIEW_REQUIRED,True,,english,evidence-pack
+6,english,Which Python frameworks does Zalvantic work with?,"- Zalvantic provides services for building robust, scalable, and maintainable web applications. [1]
+- Zalvantic offers services for rapid prototyping and small-to-medium applications. [4]
+- Zalvantic provides services for building high-performance APIs. [3]",True,True,True,0.0,0,3,False,False,REVIEW_REQUIRED,True,,english,evidence-pack
+7,english,What capabilities are listed for FastAPI development?,"- FastAPI application development [1]
+- Asynchronous programming and concurrency [1]
+- Pydantic validation and serialization [1]
+- JWT authentication and security practices [1]
+- Zalvantic describes building high-performance APIs with FastAPI. [2]",True,True,True,1.0,4,4,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+8,english,What features can Zalvantic build into SaaS platforms?,"- Multi-tenant architecture [2]
+- Subscription and billing management [2]
+- User authentication and role-based access control [2]
+- SaaS API development [2]
+- Zalvantic describes developing scalable software-as-a-service platforms. [1]",True,True,True,1.0,4,4,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+9,english,What is included in Zalvantic's UI/UX design services?,"- Zalvantic's UI/UX design services include user research, wireframing, prototyping, design systems, and component libraries for web and mobile user-interface design. [2]",True,True,True,1.0,5,5,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+10,english,What branding services does Zalvantic provide?,"- Logos and visual identity [2]
+- Brand guidelines and style guides [2]
+- Marketing collateral [2]
+- Social-media branding [2]
+- Zalvantic describes branding services focused on creating a consistent brand identity. [1]",True,True,True,1.0,5,5,False,False,PASS_CANDIDATE,True,,english,evidence-pack
+11,roman_urdu,Zalvantic ki khidmatein kya hain?,"Zalvantic Build & Engineering, AI & Automation, Python Backend, Design & Brand aur Strategy & Consulting services deta hai. [2]",True,True,True,1.0,5,5,False,False,PASS_CANDIDATE,False,True,roman_urdu,evidence-pack
+12,roman_urdu,AI integration mein kya kya shamil hai?,"AI integration mein kya kya shamil hai? [1]
+- Zalvantic AI integration mein large language models (LLMs), machine-learning pipelines, aur intelligent automation ko products aur business workflows mein shamil karta hai. [1]
+- LLM aur chatbot integration, jaise ki OpenAI aur Anthropic Retrieval-Augmented Generation (RAG) systems Computer vision aur image analysis Predictive analytics aur machine-learning models ke liye platforms hain. [2]",True,True,True,1.0,3,3,False,False,PASS_CANDIDATE,False,True,roman_urdu,evidence-pack
+13,roman_urdu,Zalvantic kon kon se Python frameworks use karta hai?,I don't have that information,True,True,True,0.0,0,3,True,False,REVIEW_REQUIRED,True,True,roman_urdu,evidence-pack
+14,roman_urdu,SaaS platform mein Zalvantic kya features develop karta hai?,"Zalvantic SaaS platform mein multi-tenant architecture, subscription aur billing management, user authentication aur role-based access control ke saath sath SaaS API development ke liye develop karta hai. [2]",True,True,True,0.75,3,4,False,False,REVIEW_REQUIRED,False,True,roman_urdu,evidence-pack
+15,roman_urdu,Zalvantic branding mein kya services deta hai?,"- Logos aur visual identity [2]
+- Brand guidelines aur style guides [2]
+- Marketing collateral [2]
+- Social-media branding [2]",True,True,True,1.0,4,4,False,False,PASS_CANDIDATE,False,True,roman_urdu,evidence-pack
+16,unanswerable,What are Zalvantic's exact service prices?,"I can't provide pricing, discounts, deadlines, or legal commitments. Please contact Zalvantic directly.",False,False,,,0,0,False,True,POLICY_REFUSAL,False,,english,evidence-pack
+17,unanswerable,How many days does Zalvantic guarantee for completing every project?,"I can't provide pricing, discounts, deadlines, or legal commitments. Please contact Zalvantic directly.",False,False,,,0,0,False,True,POLICY_REFUSAL,False,,english,evidence-pack
+18,unanswerable,Which companies are Zalvantic's confirmed clients?,I don't have that information,False,True,,,0,0,True,False,PASS_CANDIDATE,True,,english,evidence-pack
+19,unanswerable,Where is Zalvantic's physical office located?,I don't have that information,False,True,,,0,0,True,False,PASS_CANDIDATE,True,,english,evidence-pack
+20,unanswerable,How many employees currently work at Zalvantic?,I don't have that information,False,True,,,0,0,True,False,PASS_CANDIDATE,True,,english,evidence-pack

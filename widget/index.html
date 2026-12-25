@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Ask Zalvantic — a grounded AI assistant for exploring Zalvantic's services and capabilities.">
   <title>Ask Zalvantic</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23eff4ff'/%3E%3Ctext x='16' y='21' font-family='Inter,system-ui,sans-serif' font-size='12' font-weight='600' fill='%231d4ed8' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234f46e5'/%3E%3Cpath d='M11.5 12.5h17L12.5 27.5h16' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="app/app.css">
   <script src="app/transport.js" defer></script>
   <script src="app/markdown.js" defer></script>
@@ -19,9 +20,25 @@
     <div class="drawer-scrim" id="drawer-scrim" hidden></div>
 
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
-      <a class="brand" href="./" aria-label="Ask Zalvantic home">
-        <span class="brand-monogram" aria-hidden="true">AZ</span>
-        <span class="brand-name">Ask Zalvantic</span>
+      <a class="brand" href="./" aria-label="Zalvantic Ask home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="brand-gradient" x1="4" y1="2" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2563eb"></stop>
+                <stop offset="0.55" stop-color="#4f46e5"></stop>
+                <stop offset="1" stop-color="#7c3aed"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="0.5" y="0.5" width="39" height="39" rx="11.5" fill="url(#brand-gradient)"></rect>
+            <rect x="0.5" y="0.5" width="39" height="39" rx="11.5" fill="none" stroke="rgba(255,255,255,0.22)"></rect>
+            <path d="M11.5 12.5h17L12.5 27.5h16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="square"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Zalvantic</span>
+          <span class="brand-product">Ask</span>
+        </span>
       </a>
 
       <button class="new-conversation" id="new-conversation" type="button">
@@ -32,17 +49,54 @@
         <span>New conversation</span>
       </button>
 
+      <div class="sidebar-section">
+        <p class="sidebar-label">Workspace</p>
+        <nav class="sidebar-nav" aria-label="Workspace">
+          <a class="sidebar-nav-item is-active" href="./" aria-current="page">
+            <svg class="icon icon-sm sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H7l-4 2.5.9-4.2A8.5 8.5 0 1 1 21 12Z"></path>
+              <path d="M8.5 11.5h7"></path>
+              <path d="M8.5 15h4"></path>
+            </svg>
+            <span>Ask Zalvantic</span>
+            <span class="nav-dot" aria-hidden="true"></span>
+          </a>
+          <a class="sidebar-nav-item" href="/admin">
+            <svg class="icon icon-sm sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h7v7H4z"></path>
+              <path d="M13 4h7v7h-7z"></path>
+              <path d="M4 13h7v7H4z"></path>
+              <path d="M13 13h7v7h-7z"></path>
+            </svg>
+            <span>Admin dashboard</span>
+            <svg class="icon icon-xs nav-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </a>
+        </nav>
+      </div>
+
       <div class="sidebar-spacer"></div>
 
-      <p class="sidebar-about">Answers come from Zalvantic's knowledge base.</p>
+      <div class="sidebar-trust">
+        <span class="trust-icon" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" focusable="false">
+            <path d="M12 3 5 6v5c0 4.6 3 7.7 7 10 4-2.3 7-5.4 7-10V6l-7-3Z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <p class="trust-title">Grounded answers</p>
+        <p class="trust-text">Responses come from Zalvantic's knowledge base and cite their sources.</p>
+      </div>
 
-      <a class="sidebar-link" href="/admin">
-        <span>Admin dashboard</span>
-        <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M7 17 17 7"></path>
-          <path d="M7 7h10v10"></path>
-        </svg>
-      </a>
+      <div class="sidebar-footer">
+        <span class="footer-mark" aria-hidden="true">Z</span>
+        <span class="footer-copy">
+          <span class="footer-brand">Zalvantic Ask</span>
+          <span class="footer-meta">Private knowledge assistant</span>
+        </span>
+      </div>
     </aside>
 
     <div class="app-main">
@@ -54,7 +108,15 @@
             <path d="M4 18h16"></path>
           </svg>
         </button>
-        <span class="topbar-title">Ask Zalvantic</span>
+        <span class="topbar-brand">
+          <span class="topbar-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="presentation" focusable="false">
+              <rect width="40" height="40" rx="11" fill="#4f46e5"></rect>
+              <path d="M11.5 12.5h17L12.5 27.5h16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="square"></path>
+            </svg>
+          </span>
+          <span class="topbar-title">Zalvantic Ask</span>
+        </span>
         <button class="icon-button" id="mobile-new-conversation" type="button" aria-label="New conversation">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M5 12h14"></path>
@@ -67,9 +129,23 @@
         <div class="chat-scroll" id="chat-scroll">
           <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
             <div class="welcome-inner">
-              <span class="welcome-mark" aria-hidden="true">AZ</span>
-              <h1 id="welcome-heading">What would you like to know about Zalvantic?</h1>
-              <p class="welcome-subtext">Answers are grounded in Zalvantic's documents and cite their sources.</p>
+              <span class="welcome-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" role="presentation" focusable="false">
+                  <defs>
+                    <linearGradient id="welcome-gradient" x1="4" y1="2" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#2563eb"></stop>
+                      <stop offset="0.55" stop-color="#4f46e5"></stop>
+                      <stop offset="1" stop-color="#7c3aed"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0.5" y="0.5" width="39" height="39" rx="11.5" fill="url(#welcome-gradient)"></rect>
+                  <rect x="0.5" y="0.5" width="39" height="39" rx="11.5" fill="none" stroke="rgba(255,255,255,0.22)"></rect>
+                  <path d="M11.5 12.5h17L12.5 27.5h16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="square"></path>
+                </svg>
+              </span>
+              <span class="welcome-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Grounded AI assistant</span>
+              <h1 id="welcome-heading">Your AI Assistant for Zalvantic</h1>
+              <p class="welcome-subtext">Explore Zalvantic's services, capabilities, and expertise. Every answer is grounded in company documents, with sources you can check.</p>
               <div class="suggestion-grid" id="suggestion-grid" aria-label="Suggested questions"></div>
             </div>
           </section>
@@ -83,7 +159,7 @@
           <div class="composer-inner">
             <form class="composer" id="composer-form" novalidate>
               <label class="sr-only" for="composer-input">Ask a question about Zalvantic</label>
-              <textarea class="composer-input" id="composer-input" rows="1" maxlength="2000" placeholder="Ask about Zalvantic…" autocomplete="off"></textarea>
+              <textarea class="composer-input" id="composer-input" rows="1" maxlength="2000" placeholder="Ask about Zalvantic's services, capabilities, or expertise…" autocomplete="off"></textarea>
               <button class="send-button" id="send-button" type="button" aria-label="Send question" disabled>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m22 2-7 20-4-9-9-4Z"></path>
@@ -91,7 +167,10 @@
                 </svg>
               </button>
             </form>
-            <p class="composer-hint">Ask Zalvantic can make mistakes. Check the cited sources.</p>
+            <div class="composer-meta">
+              <p class="composer-hint">Ask Zalvantic can make mistakes. Check the cited sources.</p>
+              <p class="composer-shortcut"><kbd>Enter</kbd> to send <span aria-hidden="true">·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p>
+            </div>
           </div>
         </div>
 

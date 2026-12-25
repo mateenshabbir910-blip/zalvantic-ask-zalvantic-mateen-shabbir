@@ -3,6 +3,22 @@ venv/
 __pycache__/
 *.py[cod]
 .env
+.env.*
+!.env.example
 .DS_Store
 .pytest_cache/
 .coverage
+
+# Week 7 local analytics database
+data/askz_analytics.db
+data/askz_analytics.db-journal
+data/askz_analytics.db-wal
+data/askz_analytics.db-shm
+
+# Tool caches
+.ruff_cache/
+
+# Local generation backups and scratch files (never ship)
+*.backup
+*.backup2
+week5_inspection.txt

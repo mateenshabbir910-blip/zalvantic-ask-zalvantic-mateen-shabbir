@@ -34,14 +34,47 @@
       "M12 16v-4",
       "M12 8h.01",
       "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+    ],
+    layers: [
+      "m12 3 8.5 4.7L12 12.4 3.5 7.7 12 3Z",
+      "m3.5 12 8.5 4.7 8.5-4.7",
+      "m3.5 16.3 8.5 4.7 8.5-4.7"
+    ],
+    sparkles: [
+      "M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9 12 3.5Z",
+      "M18.5 15.5 19.3 18l2.5.8-2.5.8-.8 2.5-.8-2.5-2.5-.8 2.5-.8.8-2.5Z"
+    ],
+    code: [
+      "m9 18-6-6 6-6",
+      "m15 6 6 6-6 6"
+    ],
+    terminal: [
+      "m4 17 6-6-6-6",
+      "M12 19h8"
+    ],
+    arrowRight: [
+      "M5 12h14",
+      "m13 6 6 6-6 6"
     ]
   };
 
   var SUGGESTIONS = [
-    "What services does Zalvantic offer?",
-    "What is included under Build & Engineering?",
-    "How does Zalvantic use AI and automation?",
-    "What industries or use cases does Zalvantic support?"
+    {
+      icon: "layers",
+      text: "What services does Zalvantic offer?"
+    },
+    {
+      icon: "sparkles",
+      text: "How does Zalvantic use AI and automation?"
+    },
+    {
+      icon: "code",
+      text: "What capabilities are available under Build & Engineering?"
+    },
+    {
+      icon: "terminal",
+      text: "Tell me about Zalvantic's Python Backend services."
+    }
   ];
 
   var MAX_QUESTION_CHARS = 2000;
@@ -70,6 +103,70 @@
       svg.appendChild(path);
     });
 
+    return svg;
+  }
+
+  var logoSeq = 0;
+
+  function createLogoMark(className) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    var gradientId = "assistant-logo-gradient-" + (++logoSeq);
+
+    svg.setAttribute("viewBox", "0 0 40 40");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("class", "logo-mark" + (className ? " " + className : ""));
+
+    var defs = document.createElementNS(SVG_NS, "defs");
+    var gradient = document.createElementNS(SVG_NS, "linearGradient");
+    gradient.setAttribute("id", gradientId);
+    gradient.setAttribute("x1", "4");
+    gradient.setAttribute("y1", "2");
+    gradient.setAttribute("x2", "37");
+    gradient.setAttribute("y2", "39");
+    gradient.setAttribute("gradientUnits", "userSpaceOnUse");
+
+    [
+      ["0", "#2563eb"],
+      ["0.55", "#4f46e5"],
+      ["1", "#7c3aed"]
+    ].forEach(function (stop) {
+      var node = document.createElementNS(SVG_NS, "stop");
+      node.setAttribute("offset", stop[0]);
+      node.setAttribute("stop-color", stop[1]);
+      gradient.appendChild(node);
+    });
+
+    defs.appendChild(gradient);
+
+    var plate = document.createElementNS(SVG_NS, "rect");
+    plate.setAttribute("x", "0.5");
+    plate.setAttribute("y", "0.5");
+    plate.setAttribute("width", "39");
+    plate.setAttribute("height", "39");
+    plate.setAttribute("rx", "11.5");
+    plate.setAttribute("fill", "url(#" + gradientId + ")");
+
+    var sheen = document.createElementNS(SVG_NS, "rect");
+    sheen.setAttribute("x", "0.5");
+    sheen.setAttribute("y", "0.5");
+    sheen.setAttribute("width", "39");
+    sheen.setAttribute("height", "39");
+    sheen.setAttribute("rx", "11.5");
+    sheen.setAttribute("fill", "none");
+    sheen.setAttribute("stroke", "rgba(255,255,255,0.22)");
+
+    var glyph = document.createElementNS(SVG_NS, "path");
+    glyph.setAttribute("d", "M11.5 12.5h17L12.5 27.5h16");
+    glyph.setAttribute("fill", "none");
+    glyph.setAttribute("stroke", "#ffffff");
+    glyph.setAttribute("stroke-width", "3");
+    glyph.setAttribute("stroke-linecap", "square");
+
+    svg.appendChild(defs);
+    svg.appendChild(plate);
+    svg.appendChild(sheen);
+    svg.appendChild(glyph);
     return svg;
   }
 
@@ -375,7 +472,7 @@
     var mark = document.createElement("span");
     mark.className = "assistant-mark";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = "AZ";
+    mark.appendChild(createLogoMark("assistant-logo"));
 
     var body = document.createElement("div");
     body.className = "assistant-body";
@@ -829,13 +926,29 @@
 
     suggestionGrid.replaceChildren();
 
-    SUGGESTIONS.forEach(function (question) {
+    SUGGESTIONS.forEach(function (suggestion) {
       var card = document.createElement("button");
       card.type = "button";
       card.className = "suggestion-card";
-      card.textContent = question;
+
+      var iconWrap = document.createElement("span");
+      iconWrap.className = "suggestion-icon";
+      iconWrap.appendChild(createIcon(suggestion.icon, "icon-sm"));
+
+      var text = document.createElement("span");
+      text.className = "suggestion-text";
+      text.textContent = suggestion.text;
+
+      var arrow = document.createElement("span");
+      arrow.className = "suggestion-arrow";
+      arrow.appendChild(createIcon("arrowRight", "icon-sm"));
+
+      card.appendChild(iconWrap);
+      card.appendChild(text);
+      card.appendChild(arrow);
+
       card.addEventListener("click", function () {
-        sendQuestion(question);
+        sendQuestion(suggestion.text);
       });
       suggestionGrid.appendChild(card);
     });
