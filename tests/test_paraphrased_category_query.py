@@ -20,17 +20,20 @@ from askz.category_scope import (
 )
 from askz.chunking import load_heading_chunks
 from askz.generation import (
+    NO_INFORMATION_RESPONSE,
     _best_matching_chunk,
     _build_complete_list_answer,
     _capability_list_scope,
     _chunk_items,
     _is_category_capability_question,
     _is_list_question,
+    _is_section_capability_question,
     generate_answer,
 )
 from askz.retrieval import build_evidence_pack
 
 PARAPHRASED_QUERY = "How does Zalvantic use AI and automation?"
+EXACT_AI_QUERY = "How does Zalvantic use AI?"
 CANONICAL_QUERY = "What services are included under AI & Automation?"
 BUILD_QUERY = "What is included under Build & Engineering?"
 SUMMARY_QUERY = "What are the main service categories?"
@@ -150,6 +153,70 @@ def test_paraphrased_query_falls_back_to_grounded_capability_lists(monkeypatch):
 
     assert {citation.source for citation in citations} == {best["source"]}
     assert {citation.ref for citation in citations} == expected_refs
+
+
+def test_exact_ai_query_falls_back_to_grounded_ai_integration_evidence(
+    monkeypatch,
+):
+    pack = pack_for(EXACT_AI_QUERY)
+    best, _ = best_and_scope(EXACT_AI_QUERY, pack)
+
+    assert best["heading"] == "AI & Automation > AI Integration"
+    assert _is_section_capability_question(EXACT_AI_QUERY, best, pack)
+    assert _build_complete_list_answer(
+        EXACT_AI_QUERY,
+        pack,
+        best,
+        False,
+    )
+
+    install_fake_ollama(monkeypatch, NO_INFORMATION_RESPONSE)
+
+    answer = generate_answer(
+        EXACT_AI_QUERY,
+        pack,
+        model="test-model",
+        timeout=5,
+    )
+
+    assert answer != NO_INFORMATION_RESPONSE
+
+    capability_list = next(
+        chunk
+        for chunk in pack
+        if chunk.get("heading") == (
+            "AI & Automation > AI Integration > Capabilities listed"
+        )
+    )
+
+    assert best["text"].strip() in answer
+
+    for item in _chunk_items(capability_list):
+        assert item in answer
+
+    citations = extract_citations(answer, pack, EXACT_AI_QUERY)
+    expected_refs = {
+        index
+        for index, chunk in enumerate(pack, start=1)
+        if chunk.get("chunk_id") in {
+            best.get("chunk_id"),
+            capability_list.get("chunk_id"),
+        }
+    }
+
+    assert {citation.ref for citation in citations} == expected_refs
+    assert {citation.source for citation in citations} == {
+        "ai_automation.md"
+    }
+
+
+def test_mixed_topic_ai_question_does_not_trigger_section_fallback():
+    query = "How does Zalvantic use AI in healthcare?"
+    pack = pack_for(query)
+    best, _ = best_and_scope(query, pack)
+
+    assert _is_section_capability_question(query, best, pack) is False
+    assert _build_complete_list_answer(query, pack, best, False) is None
 
 
 def test_canonical_ai_query_still_returns_both_capability_lists(monkeypatch):

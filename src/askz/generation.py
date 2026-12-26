@@ -372,6 +372,63 @@ def _is_category_capability_question(question, best_chunk, chunks):
     )
 
 
+def _direct_capability_lists(best_chunk, chunks):
+    """Return capability-list chunks directly under ``best_chunk``."""
+    if not isinstance(best_chunk, dict):
+        return []
+
+    best_id = best_chunk.get("chunk_id")
+    best_path = _heading_path(best_chunk)
+    children = []
+
+    for chunk in chunks:
+        if not isinstance(chunk, dict) or not chunk.get("is_capability_list"):
+            continue
+
+        path = _heading_path(chunk)
+        is_direct_child = bool(
+            best_id and chunk.get("parent_id") == best_id
+        ) or (
+            bool(best_path)
+            and len(path) == len(best_path) + 1
+            and path[:len(best_path)] == best_path
+        )
+
+        if is_direct_child:
+            children.append(chunk)
+
+    children.sort(key=lambda item: item.get("order", 0))
+    return children
+
+
+def _is_section_capability_question(question, best_chunk, chunks):
+    """Whether the question directly names a section with a capability list.
+
+    For example, "How does Zalvantic use AI?" names the "AI Integration"
+    section (whose capability list is its child). The question's meaningful
+    content tokens must all belong to that section heading; this keeps
+    unrelated or mixed-topic questions from being treated as answerable by
+    the fallback.
+    """
+    if not isinstance(question, str) or not question.strip():
+        return False
+
+    if not isinstance(best_chunk, dict) or best_chunk.get("is_capability_list"):
+        return False
+
+    if not _direct_capability_lists(best_chunk, chunks):
+        return False
+
+    named_tokens = _named_section_tokens(question)
+
+    if not named_tokens:
+        return False
+
+    section_tokens = _section_specific_tokens(best_chunk)
+
+    return named_tokens.issubset(section_tokens)
+
+
 def _named_list_items(question, chunk):
     """Return list items whose content is named by the question itself."""
     if not isinstance(chunk, dict) or not chunk.get("is_list"):
@@ -958,6 +1015,7 @@ def _build_complete_list_answer(question, chunks, best_chunk, roman_urdu):
     if not best_chunk or (
         not _is_list_question(question)
         and not _is_category_capability_question(question, best_chunk, chunks)
+        and not _is_section_capability_question(question, best_chunk, chunks)
     ):
         return None
 
@@ -974,6 +1032,20 @@ def _build_complete_list_answer(question, chunks, best_chunk, roman_urdu):
         and heading_path[-1].strip().lower() in CATEGORY_SUMMARY_SECTIONS
     )
     scope = _capability_list_scope(question, best_chunk, chunks)
+
+    if not best_chunk.get("is_capability_list"):
+        scope = list(scope)
+        scope_ids = {
+            chunk.get("chunk_id")
+            for chunk in scope
+            if isinstance(chunk, dict)
+        }
+
+        for child in _direct_capability_lists(best_chunk, chunks):
+            if child.get("chunk_id") not in scope_ids:
+                scope.append(child)
+                scope_ids.add(child.get("chunk_id"))
+
     scoped_lists = [
         chunk for chunk in scope
         if isinstance(chunk, dict) and chunk.get("is_capability_list")
@@ -1982,10 +2054,18 @@ def generate_answer(
     roman_urdu = _is_roman_urdu_question(question)
     list_question = _is_list_question(question)
     best_chunk = _best_matching_chunk(question, ordered_chunks)
-    capability_fallback = list_question or _is_category_capability_question(
-        question,
-        best_chunk,
-        ordered_chunks,
+    capability_fallback = (
+        list_question
+        or _is_category_capability_question(
+            question,
+            best_chunk,
+            ordered_chunks,
+        )
+        or _is_section_capability_question(
+            question,
+            best_chunk,
+            ordered_chunks,
+        )
     )
     retry_reason = None
 
