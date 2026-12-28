@@ -1,4 +1,4 @@
-from askz.chunking import chunk_by_heading
+from askz.chunking import chunk_by_heading, chunk_by_size
 
 
 def test_chunk_by_heading_preserves_heading_context(tmp_path):
@@ -67,7 +67,50 @@ def test_chunk_by_heading_skips_source_metadata(tmp_path):
     assert chunks[0]["text"] == "FastAPI development."
 
 
-from askz.chunking import chunk_by_size
+def test_chunk_by_heading_records_bullet_items_without_changing_text(tmp_path):
+    file_path = tmp_path / "sample.md"
+
+    file_path.write_text(
+        "# Python Backend\n"
+        "## FastAPI Development\n"
+        "### Capabilities listed\n"
+        "- Asynchronous programming\n"
+        "- Pydantic validation\n",
+        encoding="utf-8",
+    )
+
+    chunks = chunk_by_heading(file_path)
+
+    assert chunks[0]["text"] == (
+        "Asynchronous programming Pydantic validation"
+    )
+    assert chunks[0]["items"] == [
+        "Asynchronous programming",
+        "Pydantic validation",
+    ]
+    assert chunks[0]["is_list"] is True
+
+
+def test_chunk_by_heading_records_numbered_service_categories(tmp_path):
+    file_path = tmp_path / "sample.md"
+
+    file_path.write_text(
+        "# Company Overview\n"
+        "## Main Service Categories\n"
+        "1. Build & Engineering\n"
+        "2. AI & Automation\n"
+        "3. Design & Brand\n",
+        encoding="utf-8",
+    )
+
+    chunks = chunk_by_heading(file_path)
+
+    assert chunks[0]["items"] == [
+        "Build & Engineering",
+        "AI & Automation",
+        "Design & Brand",
+    ]
+    assert chunks[0]["is_list"] is True
 
 
 def test_fixed_size_chunking_respects_chunk_size(tmp_path):
@@ -103,3 +146,36 @@ def test_fixed_size_chunking_rejects_invalid_parameters(tmp_path):
 
     with pytest.raises(ValueError):
         chunk_by_size(file_path, chunk_size=40, overlap=40)
+
+
+def test_fixed_size_chunking_preserves_each_section_heading(tmp_path):
+    file_path = tmp_path / "sample.md"
+    file_path.write_text(
+        "# Python Backend\n"
+        "## FastAPI\n"
+        "FastAPI builds APIs and supports async programming.\n"
+        "## Django\n"
+        "Django builds secure web applications for businesses.\n",
+        encoding="utf-8",
+    )
+
+    chunks = chunk_by_size(file_path, chunk_size=3, overlap=1)
+
+    fastapi_chunks = [
+        chunk for chunk in chunks if "FastAPI" in chunk["text"]
+    ]
+    django_chunks = [
+        chunk for chunk in chunks if "Django" in chunk["text"]
+    ]
+
+    assert fastapi_chunks
+    assert django_chunks
+
+    assert all(
+        chunk["heading"] == "Python Backend > FastAPI"
+        for chunk in fastapi_chunks
+    )
+    assert all(
+        chunk["heading"] == "Python Backend > Django"
+        for chunk in django_chunks
+    )

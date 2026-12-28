@@ -95,7 +95,7 @@ def test_hybrid_search_combines_retrievers(
 
     class FakeSemanticIndex:
         def search(self, question, top_k):
-            assert question == "AI automation"
+            assert question == "ai automation"
             assert top_k == 20
             return vector
 

@@ -1,4 +1,5 @@
 from askz.bm25_search import search_chunks
+from askz.roman_urdu import normalize_roman_urdu
 
 
 def _chunk_key(chunk):
@@ -75,14 +76,16 @@ def hybrid_search(
     if rrf_k <= 0:
         raise ValueError("rrf_k must be greater than zero")
 
+    normalized_question = normalize_roman_urdu(question)
+
     bm25_results = search_chunks(
-        question,
+        normalized_question,
         strategy="heading",
         top_k=candidate_k,
     )
 
     vector_results = semantic_index.search(
-        question,
+        normalized_question,
         top_k=candidate_k,
     )
 

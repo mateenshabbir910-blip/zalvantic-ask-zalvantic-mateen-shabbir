@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Zalvantic — Widget Demo</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #52606d;
+    --line: #d9e2ec;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --bg: #f7fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ccfbf1 0%, transparent 55%),
+      radial-gradient(900px 500px at 110% 0%, #e0e7ff 0%, transparent 50%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 26px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    letter-spacing: .5px;
+  }
+  .brand-name { font-weight: 700; font-size: 1.05rem; }
+  .brand-sub { color: var(--muted); font-size: .82rem; }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px 22px 80px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 32px;
+    align-items: start;
+    padding: 34px 0 10px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    background: #ccfbf1;
+    border-radius: 999px;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 0 0 16px;
+  }
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #3e4c59;
+    max-width: 54ch;
+    margin: 0 0 22px;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button.primary, a.primary {
+    appearance: none;
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  button.primary:hover, a.primary:hover { background: var(--brand-dark); }
+  a.secondary {
+    color: var(--brand-dark);
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .panel {
+    background: rgba(255, 255, 255, .9);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .08);
+  }
+  .panel h2 { font-size: .95rem; margin: 0 0 12px; }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .9rem;
+    margin-bottom: 14px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+    flex: 0 0 auto;
+  }
+  .dot.ok { background: #16a34a; }
+  .dot.bad { background: #dc2626; }
+  .dot.wait { background: #d97706; }
+  .status-text { color: var(--muted); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .84rem; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .samples { margin-top: 16px; }
+  .samples h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+  .sample {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: .88rem;
+    color: #334155;
+    cursor: pointer;
+    margin-bottom: 7px;
+  }
+  .sample:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 44px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: .98rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.55; }
+  .embed {
+    margin-top: 44px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    overflow: auto;
+  }
+  .embed h2 { color: #fff; font-size: .95rem; margin: 0 0 10px; }
+  .embed pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .78rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .note { margin-top: 18px; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-mark" aria-hidden="true">AZ</div>
+  <div>
+    <div class="brand-name">Ask Zalvantic</div>
+    <div class="brand-sub">Week 7 widget demonstration</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Local RAG service</span>
+      <h1>Ask questions. Get grounded answers with sources.</h1>
+      <p class="lede">
+        This page loads the single-file Ask Zalvantic widget and connects it to
+        the running local FastAPI service. Questions travel through the existing
+        hybrid retrieval, evidence packing, safety guardrails, and validated
+        answer pipeline. Answers stream back over Server-Sent Events.
+      </p>
+      <div class="cta-row">
+        <button class="primary" type="button" id="open-chat">Open the chat widget</button>
+        <a class="secondary" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API docs</a>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="API connection status">
+      <h2>API connection</h2>
+      <div class="status" role="status" aria-live="polite">
+        <span class="dot wait" id="status-dot" aria-hidden="true"></span>
+        <span class="status-text" id="status-text">Checking the local API…</span>
+      </div>
+      <dl class="kv">
+        <dt>Endpoint</dt><dd id="api-endpoint">-</dd>
+        <dt>Service</dt><dd id="api-service">-</dd>
+        <dt>Model</dt><dd id="api-model">-</dd>
+        <dt>Database</dt><dd id="api-db">-</dd>
+      </dl>
+      <div class="samples">
+        <h3>Try a question</h3>
+        <button class="sample" type="button">What services does Zalvantic offer?</button>
+        <button class="sample" type="button">Zalvantic ki khidmatein kya hain?</button>
+        <button class="sample" type="button">How does Zalvantic approach AI automation?</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="cards" aria-label="Widget capabilities">
+    <article class="card">
+      <h3>Grounded answers</h3>
+      <p>Responses use company documents only and keep numbered citations to their evidence.</p>
+    </article>
+    <article class="card">
+      <h3>English and Roman Urdu</h3>
+      <p>The existing language handling and Roman Urdu validation remain active in the service.</p>
+    </article>
+    <article class="card">
+      <h3>Safety preserved</h3>
+      <p>Prompt-injection checks and fixed refusals for pricing, discounts, deadlines, and legal promises still run.</p>
+    </article>
+  </section>
+
+  <section class="embed">
+    <h2>Embed the widget</h2>
+    <pre>&lt;script
+  src="http://127.0.0.1:8000/widget/askz-widget.js"
+  data-api-url="http://127.0.0.1:8000"
+  defer&gt;
+&lt;/script&gt;</pre>
+  </section>
+
+  <p class="note">
+    This demo is intended for local development. The widget is served by the
+    FastAPI application at <code>/widget/askz-widget.js</code>. If the status
+    above shows the API is unavailable, start the server with
+    <code>python -m askz.api</code> from the project root.
+  </p>
+</main>
+
+<script
+  src="askz-widget.js"
+  data-api-url="http://127.0.0.1:8000"
+  data-title="Ask Zalvantic"
+  defer>
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var apiUrl = "http://127.0.0.1:8000";
+  var statusDot = document.getElementById("status-dot");
+  var statusText = document.getElementById("status-text");
+  var endpoint = document.getElementById("api-endpoint");
+  var service = document.getElementById("api-service");
+  var model = document.getElementById("api-model");
+  var database = document.getElementById("api-db");
+  var openButton = document.getElementById("open-chat");
+
+  endpoint.textContent = apiUrl;
+
+  function setStatus(kind, text) {
+    statusDot.className = "dot " + kind;
+    statusText.textContent = text;
+  }
+
+  function checkHealth() {
+    fetch(apiUrl + "/health", { headers: { "Accept": "application/json" } })
+      .then(function (response) {
+        return response.json().then(function (payload) {
+          return { ok: response.ok, payload: payload };
+        });
+      })
+      .then(function (result) {
+        var payload = result.payload || {};
+        service.textContent = payload.service || "-";
+        model.textContent = payload.model || "-";
+        database.textContent = payload.database || "-";
+
+        if (result.ok) {
+          setStatus("ok", "Connected and healthy");
+        } else {
+          setStatus("bad", "API reachable but degraded");
+        }
+      })
+      .catch(function () {
+        setStatus("bad", "API unavailable — start the local server");
+        service.textContent = "-";
+        model.textContent = "-";
+        database.textContent = "-";
+      });
+  }
+
+  function openChat() {
+    if (window.AskZalvantic) {
+      window.AskZalvantic.open();
+    }
+  }
+
+  openButton.addEventListener("click", openChat);
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".sample"),
+    function (button) {
+      button.addEventListener("click", function () {
+        if (!window.AskZalvantic) {
+          setStatus("bad", "Widget not loaded yet");
+          return;
+        }
+
+        window.AskZalvantic.ask(button.textContent);
+      });
+    }
+  );
+
+  checkHealth();
+  window.setInterval(checkHealth, 30000);
+  window.setTimeout(openChat, 700);
+})();
+</script>
+</body>
+</html>
